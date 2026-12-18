@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS } from './data/projects.js?v=20261218g';
+import { PROFILE, PROJECTS } from './data/projects.js?v=20261218q';
 
 const mainEl = document.getElementById('main-content');
 const headerEl = document.getElementById('site-header');
@@ -933,7 +933,7 @@ function initHeroParticles() {
   });
 }
 
-// ==================== PEACEMINUSONE MISSING-PETAL DAISY 0/1 CURSOR ====================
+// ==================== PHATION-STYLE ASCII-GRID PEACEMINUSONE DAISY CURSOR ====================
 function initCustomCursor() {
   if (prefersReducedMotion || !window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
   const canvas = document.getElementById('cursor-binary-trail');
@@ -956,239 +956,180 @@ function initCustomCursor() {
   canvas.style.display = 'none'; // Zero GPU compositing cost when idle
   window.addEventListener('resize', resize, { passive: true });
 
-  // Pre-render crisp 2x Retina offscreen 0/1 glyph sprites WITH baked neon glow ONCE (zero runtime shadowBlur -> silky 60fps!)
-  const PALETTE = ['#00E5B8', '#74FFE3', '#FF5A36', '#FF9F7A', '#F5F5F0', '#FFFFFF'];
-  const SPRITE_PX = 40;
+  // Pre-render crisp FLAT monospaced ASCII sprites (Phation 1:1 style — ZERO neon blur, pure razor-sharp typography!)
+  const COLORS = ['#F5F5F0', '#A8A8B3', '#FF9F7A', '#FF5A36', '#00E5B8', '#74FFE3'];
+  const CHARS = ['0', '1', ':', '.', '+'];
+  const SW = 16;
+  const SH = 20;
   const SPRITES = {};
-  for (const col of PALETTE) {
-    for (const ch of ['0', '1']) {
+  for (const col of COLORS) {
+    for (const ch of CHARS) {
       const sc = document.createElement('canvas');
-      sc.width = SPRITE_PX;
-      sc.height = SPRITE_PX;
+      sc.width = SW;
+      sc.height = SH;
       const sctx = sc.getContext('2d');
       sctx.textAlign = 'center';
       sctx.textBaseline = 'middle';
-      sctx.shadowColor = col;
-      sctx.shadowBlur = 8;
       sctx.fillStyle = col;
-      sctx.font = '700 17px "Space Mono", monospace';
-      sctx.fillText(ch, SPRITE_PX / 2, SPRITE_PX / 2);
-      sctx.shadowBlur = 0;
-      sctx.fillText(ch, SPRITE_PX / 2, SPRITE_PX / 2);
+      sctx.font = '400 14px "Space Mono", monospace';
+      sctx.fillText(ch, SW / 2, SH / 2);
       SPRITES[`${col}_${ch}`] = sc;
     }
   }
 
-  // Pre-rendered warm radial center glow behind the daisy disc (1 single drawImage call!)
-  const HALO_SIZE = 128;
-  const haloCanvas = document.createElement('canvas');
-  haloCanvas.width = HALO_SIZE;
-  haloCanvas.height = HALO_SIZE;
-  (() => {
-    const hctx = haloCanvas.getContext('2d');
-    const mid = HALO_SIZE / 2;
-    const cg = hctx.createRadialGradient(mid, mid, 0, mid, mid, 34);
-    cg.addColorStop(0, 'rgba(255, 159, 122, 0.28)');
-    cg.addColorStop(0.55, 'rgba(255, 90, 54, 0.08)');
-    cg.addColorStop(1, 'rgba(255, 90, 54, 0)');
-    hctx.fillStyle = cg;
-    hctx.beginPath();
-    hctx.arc(mid, mid, 34, 0, Math.PI * 2);
-    hctx.fill();
+  // Verified PEACEMINUSONE missing-petal daisy (peaceminusone-v3):
+  // Large round Coral center disc + 10 plump ROUNDED-TIP paddle petals + crisp missing-petal wedge at 8 o'clock!
+  const DAISY_TEMPLATE = (() => {
+    const cells = [];
+    const cellX = 5.0; // CSS px horizontal pitch
+    const cellY = 7.0; // CSS px vertical pitch
+    const totalSlots = 11;
+    const missingSlot = 7; // ~7:30-8:00 o'clock missing petal wedge!
+
+    function daisyCoverage(x, y) {
+      const r = Math.hypot(x, y);
+      if (r <= 20.5) {
+        return { cov: Math.max(0, Math.min(1, (21.5 - r) / 2.6)), isCenter: true };
+      }
+      if (r > 70) return { cov: 0, isCenter: false };
+      let best = 0;
+      for (let k = 0; k < totalSlots; k++) {
+        if (k === missingSlot) continue;
+        // Canvas Y-down: start at 12 o'clock (-pi/2) going clockwise so slot 7 sits cleanly at 7:30-8:00 o'clock
+        const ang = -Math.PI / 2 + (k * Math.PI * 2) / totalSlots - 0.1;
+        const ca = Math.cos(ang);
+        const sa = Math.sin(ang);
+        const u = x * ca + y * sa;
+        const v = -x * sa + y * ca;
+        const tipCenterU = 53 + 2.0 * Math.sin(k * 2.1);
+        const tipR = 8.4; // plump rounded semicircle cap (authentic daisy paddle, NOT pointy star!)
+        if (u < 17.5) continue;
+        let distToEdge;
+        if (u >= tipCenterU) {
+          distToEdge = tipR - Math.hypot(u - tipCenterU, v);
+        } else {
+          const t = Math.max(0, Math.min(1, (u - 18.5) / (tipCenterU - 18.5)));
+          const hw = 3.3 + (tipR - 3.3) * Math.pow(t, 0.55);
+          distToEdge = hw - Math.abs(v);
+        }
+        const cov = Math.max(0, Math.min(1, (distToEdge + 1.3) / 3.1));
+        if (cov > best) best = cov;
+      }
+      return { cov: best, isCenter: false };
+    }
+
+    for (let gy = -10; gy <= 10; gy++) {
+      for (let gx = -14; gx <= 14; gx++) {
+        const lx = gx * cellX;
+        const ly = gy * cellY;
+        const { cov, isCenter } = daisyCoverage(lx, ly);
+        if (cov < 0.25) continue;
+
+        const tier = cov < 0.5 ? 0 : cov < 0.74 ? 1 : 2; // 0='.', 1=':', 2='0'/'1'
+        let color;
+        let maxLife;
+        if (isCenter) {
+          color = (gx + gy * 2) % 3 === 0 ? '#FF5A36' : '#FF9F7A';
+          maxLife = 0.76 + cov * 0.24;
+        } else {
+          // Signature Obsidian Gallery 2-tone Mint & Ivory petals with Coral center
+          color = cov > 0.76 ? ((gx + gy) % 3 === 0 ? '#F5F5F0' : '#00E5B8') : '#74FFE3';
+          maxLife = 0.48 + cov * 0.48;
+        }
+
+        cells.push({
+          lx,
+          ly,
+          tier,
+          color,
+          maxLife,
+          distNorm: Math.min(1, Math.hypot(lx, ly) / 62),
+          windRank: lx < -14 ? 0 : lx < 16 ? 1 : 2,
+        });
+      }
+    }
+    return cells;
   })();
 
-  let blossomCx = 0;
-  let blossomCy = 0;
+  // Exact 1:1 Phation Path-History Comet Tail -> PEACEMINUSONE Daisy Architecture:
+  // - Records a smooth 48-point cursor path history ring buffer so the comet tail bends along the EXACT curve you just drew (200-300px long!).
+  // - When you stop: the tail collapses into a bright cluster at the cursor tip, then blooms cleanly into the ASCII PEACEMINUSONE Daisy just above the pointer.
+  const PATH_LEN = 46;
+  const pathX = new Float32Array(PATH_LEN);
+  const pathY = new Float32Array(PATH_LEN);
 
-  // Verified PEACEMINUSONE missing-petal daisy: warm Coral-Peach center disc + 11 Ivory/White radial petals (missing 8 o'clock petal!)
-  function buildDaisyTargets(cx, cy) {
-    const targets = [];
-    const S = 0.52; // CSS px scale matching verified 2x Retina daisy-check (~52px radius)
-    let idx = 0;
+  const flock = DAISY_TEMPLATE.map((cell, idx) => {
+    // Linear + curved distribution along the full 46-point trail so the wake stretches long & wide (not clumped at cursor!)
+    const u = ((idx * 0.6180339887) % 1);
+    const trailT = Math.pow(u, 1.25);
+    const pathSlot = Math.min(PATH_LEN - 1, Math.floor(trailT * (PATH_LEN - 1)));
+    const baseCh = cell.tier === 0 ? '.' : cell.tier === 1 ? ':' : Math.random() > 0.5 ? '1' : '0';
+    // Organic irregular dispersion fan: tightish near cursor head (~14px), billowing wide & irregular (~55-82px) down the wake!
+    const spreadAng = Math.random() * Math.PI * 2;
+    const spreadMag = (10 + trailT * 68) * (0.45 + Math.random() * 0.75);
+    // Signature Mint + Coral comet colors while moving
+    const cometColors = ['#00E5B8', '#00E5B8', '#74FFE3', '#FF5A36', '#FF5A36', '#FF9F7A', '#F5F5F0'];
+    const cometColor = cometColors[idx % cometColors.length];
+    return {
+      x: -200,
+      y: -200,
+      lx: cell.lx,
+      ly: cell.ly,
+      tier: cell.tier,
+      baseCh,
+      ch: baseCh,
+      color: cell.color,
+      cometColor,
+      maxLife: cell.maxLife,
+      trailT,
+      pathSlot,
+      jitterX: Math.cos(spreadAng) * spreadMag,
+      jitterY: Math.sin(spreadAng) * spreadMag,
+      billowAmp: 8 + trailT * 20,
+      followSpeed: 18 - trailT * 12, // crisp head, loose billowing tail
+      phase: Math.random() * Math.PI * 2,
+      windDx: 95 + Math.random() * 85, // carries petals 160-260px gracefully across the screen
+      windDy: -18 + Math.random() * 38,
+      windDelay: cell.windRank * 170 + (1 - cell.distNorm) * 200 + Math.random() * 150,
+      nextFlip: 0,
+      alpha: 0,
+    };
+  });
 
-    // 1. Round glowing Coral-Peach center disc (1 center + 6 inner + 12 outer = 19 digits)
-    targets.push({
-      tx: cx,
-      ty: cy,
-      color: '#FF9F7A',
-      baseSize: 12.2,
-      maxLife: 0.98,
-      distNorm: 0.05,
-      windRank: 2,
-    });
-    for (let i = 0; i < 6; i++) {
-      const a = (i * Math.PI * 2) / 6;
-      targets.push({
-        tx: cx + Math.cos(a) * 12 * S,
-        ty: cy + Math.sin(a) * 12 * S,
-        color: '#FF9F7A',
-        baseSize: 11.6,
-        maxLife: 0.95,
-        distNorm: 0.14,
-        windRank: 2,
-      });
-    }
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI * 2) / 12 + 0.15;
-      targets.push({
-        tx: cx + Math.cos(a) * 23 * S,
-        ty: cy + Math.sin(a) * 23 * S,
-        color: i % 3 === 0 ? '#FF5A36' : '#FF9F7A',
-        baseSize: 11.4,
-        maxLife: 0.92,
-        distNorm: 0.25,
-        windRank: 2,
-      });
-    }
-
-    // 2. 12 radial daisy petal slots in Canvas (Y-down): slot 8 = 8:00 o'clock (bottom-left missing petal!)
-    const totalSlots = 12;
-    const missingSlot = 8; // ~8:00 o'clock missing petal (exact PEACEMINUSONE signature!)
-    const petalLocal = [
-      [38, 0, false],
-      [54, -7.5, true],
-      [54, 7.5, true],
-      [72, -9.0, true],
-      [72, 9.0, true],
-      [88, -5.5, true],
-      [88, 5.5, true],
-      [98, 0, true],
-    ];
-
-    for (let k = 0; k < totalSlots; k++) {
-      if (k === missingSlot) continue;
-      // Start at 12 o'clock (-pi/2) going clockwise in Canvas Y-down coordinates
-      const ang = -Math.PI / 2 + (k * Math.PI * 2) / totalSlots;
-      const cosA = Math.cos(ang);
-      const sinA = Math.sin(ang);
-      const perpX = -sinA;
-      const perpY = cosA;
-      const lenScale = 0.96 + 0.05 * Math.sin(k * 2.1);
-
-      for (const [r0, lat, isOuter] of petalLocal) {
-        const r = r0 * lenScale * S;
-        const px = cosA * r + perpX * lat * S;
-        const py = sinA * r + perpY * lat * S;
-        const color = r0 > 85 ? '#FFFFFF' : idx % 5 === 0 ? '#74FFE3' : '#F5F5F0';
-
-        targets.push({
-          tx: cx + px,
-          ty: cy + py,
-          color,
-          baseSize: isOuter ? 12.2 : 11.0,
-          maxLife: r0 > 85 ? 0.98 : isOuter ? 0.9 : 0.74,
-          distNorm: Math.min(1, r0 / 100),
-          windRank: cosA < -0.25 ? 0 : cosA < 0.35 ? 1 : 2,
-        });
-        idx++;
-      }
-    }
-
-    return targets;
-  }
-
-  const trail = [];
-  const blossom = [];
   let rafId = null;
-  let pauseTimer = null;
-  let lastX = -999;
-  let lastY = -999;
-  let carryDist = 0;
   let lastFrameTime = 0;
-  let blossomPhase = 'idle'; // idle | bloom | wind
-  let bloomStart = 0;
-
-  const trailColors = ['#F5F5F0', '#FFFFFF', '#00E5B8', '#74FFE3', '#FF9F7A', '#FF5A36'];
-
-  // Spawn crisp 0/1 binary digits evenly along the cursor glide path (100% time-based, 60Hz & 120Hz identical)
-  function spawnTrail(x, y, vx, vy, now) {
-    const color = trailColors[Math.floor(Math.random() * trailColors.length)];
-    const ch = Math.random() > 0.5 ? '1' : '0';
-    const speed = Math.hypot(vx, vy) || 1;
-    const nx = -vy / speed;
-    const ny = vx / speed;
-    const perp = (Math.random() - 0.5) * 8;
-    const clampedSpeed = Math.min(speed, 45);
-    const glideScale = (clampedSpeed / speed) * 2.0;
-
-    trail.push({
-      x: x + nx * perp,
-      y: y + ny * perp,
-      vx: vx * glideScale + nx * perp * 2.0,
-      vy: vy * glideScale + ny * perp * 2.0 - 8,
-      sprite: SPRITES[`${color}_${ch}`],
-      baseSize: 15 + Math.random() * 3.5,
-      born: now,
-      dur: 540 + Math.random() * 200,
-    });
-    if (trail.length > 38) trail.shift();
-  }
-
-  function releaseBlossomToWind() {
-    if (blossom.length === 0) return;
-    const now = performance.now();
-    blossomPhase = 'wind';
-    for (const p of blossom) {
-      if (!p.windStart) {
-        p.windStart = now + Math.random() * 60;
-        p.bx = p.x;
-        p.by = p.y;
-        p.windDur = 450 + Math.random() * 170;
-      }
-    }
-  }
-
-  function bloomDaisyAt(cx, cy) {
-    if (blossom.length > 0) releaseBlossomToWind();
-
-    blossomCx = cx;
-    blossomCy = cy;
-    const pts = buildDaisyTargets(cx, cy);
-    const now = performance.now();
-    blossomPhase = 'bloom';
-    bloomStart = now;
-
-    pts.forEach((pt) => {
-      const ch = Math.random() > 0.5 ? '1' : '0';
-      const scatterAng = Math.random() * Math.PI * 2;
-      const scatterDist = 24 + Math.random() * 36;
-      const sx = pt.tx + Math.cos(scatterAng) * scatterDist;
-      const sy = pt.ty + Math.sin(scatterAng) * scatterDist;
-      const bloomDelay = Math.random() * 130;
-      // Assemble (~0.54s) -> stay clearly visible for ~2.5s -> dissolve smoothly into the wind
-      const holdUntil = 3050 + pt.windRank * 105 + (1 - pt.distNorm) * 150 + Math.random() * 85;
-
-      blossom.push({
-        x: sx,
-        y: sy,
-        sx,
-        sy,
-        tx: pt.tx,
-        ty: pt.ty,
-        bx: pt.tx,
-        by: pt.ty,
-        sprite: SPRITES[`${pt.color}_${ch}`],
-        baseSize: pt.baseSize,
-        maxLife: pt.maxLife,
-        born: now + bloomDelay,
-        bloomDur: 540,
-        windAt: now + holdUntil,
-        windStart: 0,
-        windDur: 880 + Math.random() * 250,
-        windDx: 54 + Math.random() * 44,
-        windDy: 12 + Math.random() * 22,
-        curveAmp: (Math.random() - 0.35) * 11,
-        phase: Math.random() * Math.PI * 2,
-      });
-    });
-    startLoop();
-  }
+  let mouseX = -999;
+  let mouseY = -999;
+  let prevMouseX = -999;
+  let prevMouseY = -999;
+  let pointerSpeed = 0;
+  let cometFactor = 1; // 1 = pure curved comet tail along path history, 0 = bloomed PEACEMINUSONE Daisy
+  let lastMoveTime = 0;
+  let active = false;
+  let fadeState = 'idle'; // idle | active | dissolving
+  let dissolveStart = 0;
 
   let dirtyMinX = 0;
   let dirtyMinY = 0;
   let dirtyMaxX = 0;
   let dirtyMaxY = 0;
   let hasDirty = false;
+
+  function resetPathAt(x, y) {
+    for (let i = 0; i < PATH_LEN; i++) {
+      pathX[i] = x;
+      pathY[i] = y;
+    }
+  }
+
+  function pushPathPoint(x, y) {
+    for (let i = PATH_LEN - 1; i > 0; i--) {
+      pathX[i] = pathX[i - 1];
+      pathY[i] = pathY[i - 1];
+    }
+    pathX[0] = x;
+    pathY[0] = y;
+  }
 
   function startLoop() {
     if (rafId) return;
@@ -1201,7 +1142,6 @@ function initCustomCursor() {
     const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
     lastFrameTime = now;
 
-    // Dirty-rect clear: only clear the exact region touched last frame instead of 6M pixels!
     if (hasDirty) {
       const cx0 = Math.max(0, Math.floor(dirtyMinX - 8));
       const cy0 = Math.max(0, Math.floor(dirtyMinY - 8));
@@ -1221,100 +1161,113 @@ function initCustomCursor() {
       if (y + half > nextMaxY) nextMaxY = y + half;
     };
 
-    // 1. Render moving cursor trail (frame-rate independent laminar glide + scale breath)
-    const drag = Math.exp(-4.2 * dt);
-    for (let i = trail.length - 1; i >= 0; i--) {
-      const p = trail[i];
-      const u = (now - p.born) / p.dur;
-      if (u >= 1) {
-        trail.splice(i, 1);
-        continue;
-      }
+    pointerSpeed *= Math.exp(-9 * dt);
+    const idleMs = now - lastMoveTime;
 
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.vx *= drag;
-      p.vy *= drag;
-
-      // Smooth emerge (0..0.15) -> silky cubic fade (0.15..1)
-      const fadeIn = Math.min(1, u / 0.15);
-      const fadeOut = u < 0.15 ? 1 : Math.pow(1 - (u - 0.15) / 0.85, 2.1);
-      const alpha = fadeIn * fadeOut * 0.86;
-      // Gentle scale swell on emergence, soft taper on exit
-      const scale = u < 0.18 ? 0.6 + 0.4 * (1 - Math.pow(1 - u / 0.18, 3)) : 1 - (u - 0.18) * 0.32;
-      const sz = p.baseSize * scale;
-      const half = sz * 0.5;
-
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(p.sprite, p.x - half, p.y - half, sz, sz);
-      markDirty(p.x, p.y, half);
-    }
-
-    // 2. Render volumetric optical clover halo synced with smooth bloom & dissolve
-    if (blossom.length > 0) {
-      let intactSum = 0;
-      for (const p of blossom) {
-        if (!p.windStart && now >= p.born) {
-          const bu = Math.min(1, (now - p.born) / p.bloomDur);
-          intactSum += 1 - Math.pow(1 - bu, 3);
-        }
-      }
-      const haloStrength = Math.min(1, intactSum / (blossom.length * 0.72));
-      if (haloStrength > 0.015) {
-        const halfH = HALO_SIZE * 0.5;
-        ctx.globalAlpha = haloStrength;
-        ctx.drawImage(haloCanvas, blossomCx - halfH, blossomCy - halfH);
-        markDirty(blossomCx, blossomCy, halfH);
+    // Only pull/collapse the curved tail into the cursor head AFTER the cursor slows/stops (so while moving it stays long, wide & billowing!)
+    if (idleMs > 70) {
+      const pull = 1 - Math.exp(-13 * dt);
+      pathX[0] += (mouseX - pathX[0]) * pull;
+      pathY[0] += (mouseY - pathY[0]) * pull;
+      for (let i = 1; i < PATH_LEN; i++) {
+        pathX[i] += (pathX[i - 1] - pathX[i]) * pull;
+        pathY[i] += (pathY[i - 1] - pathY[i]) * pull;
       }
     }
 
-    // 3. Render 2x Retina clover: radial ease-out bloom -> poised hold -> zero-snap curved breeze dissolve
-    for (let i = blossom.length - 1; i >= 0; i--) {
-      const p = blossom[i];
-      if (now < p.born) continue;
+    // Pure comet tail while moving -> collapses at cursor -> blooms into PEACEMINUSONE Daisy ~180ms after stopping
+    const targetComet = idleMs < 180 || pointerSpeed > 55 ? 1 : 0;
+    const blendRate = targetComet > cometFactor ? 18 : 6.8;
+    cometFactor += (targetComet - cometFactor) * (1 - Math.exp(-blendRate * dt));
 
-      if (!p.windStart && now >= p.windAt) {
-        p.windStart = p.windAt;
-        p.bx = p.x;
-        p.by = p.y;
-      }
+    // After ~3.0s stationary, gently dissolve the daisy into the wind until mouse moves again
+    if (fadeState === 'active' && idleMs > 3000) {
+      fadeState = 'dissolving';
+      dissolveStart = now;
+    }
 
-      let alpha = 0;
-      let scale = 1;
+    const drawW = 8.4;
+    const drawH = 10.5;
+    const halfW = drawW * 0.5;
+    const halfH = drawH * 0.5;
+    const breath = 1 + Math.sin(now * 0.0032) * 0.024 * (1 - cometFactor);
+    const tSec = now * 0.004;
+    // Float daisy gracefully just above the pointer tip (matching Phation's butterfly placement!)
+    const daisyCy = mouseY - 46;
 
-      if (!p.windStart || now < p.windStart) {
-        // Stage 1 (Bloom) & Stage 2 (Calm luminous hold)
-        const bu = Math.min(1, (now - p.born) / p.bloomDur);
-        const ease = 1 - Math.pow(1 - bu, 4); // silky quartic ease-out (zero bounce/jitter)
-        p.x = p.sx + (p.tx - p.sx) * ease;
-        p.y = p.sy + (p.ty - p.sy) * ease;
-        scale = 0.38 + 0.62 * ease;
-        const shimmer = bu >= 1 ? 0.9 + 0.1 * Math.sin(now * 0.0055 + p.phase) : 1;
-        alpha = p.maxLife * Math.min(1, bu / 0.55) * shimmer;
-      } else {
-        // Stage 3 (Curved laminar breeze dissolve — starts smoothly from v=0, zero abrupt jump!)
-        const wu = (now - p.windStart) / p.windDur;
+    let anyVisible = false;
+
+    for (let i = 0; i < flock.length; i++) {
+      const p = flock[i];
+
+      if (fadeState === 'dissolving') {
+        // Slow, poetic dissolution carrying petals far across the screen (~160-260px over 2.1s)
+        const wu = Math.max(0, (now - dissolveStart - p.windDelay) / 2100);
         if (wu >= 1) {
-          blossom.splice(i, 1);
+          p.alpha = 0;
           continue;
         }
-        const easeIn = wu * wu; // smooth quadratic lift-off into the breeze
-        p.x = p.bx + p.windDx * easeIn;
-        p.y = p.by + p.windDy * easeIn + Math.sin(wu * Math.PI * 1.2 + p.phase) * p.curveAmp * wu;
-        scale = 1 - 0.55 * easeIn;
-        alpha = p.maxLife * Math.pow(1 - wu, 2.05);
+        if (wu > 0) {
+          const easeIn = wu * wu;
+          p.x += p.windDx * dt * (0.28 + easeIn * 1.45);
+          p.y += p.windDy * dt * (0.28 + easeIn * 1.45) + Math.sin(tSec * 1.15 + p.phase) * 18 * dt;
+          p.alpha = p.maxLife * Math.pow(1 - wu, 1.35);
+          if (wu > 0.68) p.ch = '.';
+          else if (wu > 0.38 && p.tier === 2) p.ch = ':';
+        } else {
+          p.alpha = p.maxLife;
+        }
+      } else {
+        // Comet target: wide irregular billowing dispersion anchored along the historical curve the mouse just traveled!
+        const billowX = Math.sin(tSec * 1.1 + p.phase) * p.billowAmp;
+        const billowY = Math.cos(tSec * 0.95 + p.phase) * p.billowAmp;
+        const cometX = pathX[p.pathSlot] + p.jitterX + billowX;
+        const cometY = pathY[p.pathSlot] + p.jitterY + billowY;
+
+        // Stationary Daisy target: crisp ASCII-grid PEACEMINUSONE cell floating above cursor
+        const daisyX = mouseX + p.lx * breath;
+        const daisyY = daisyCy + p.ly * breath;
+
+        const targetX = daisyX + (cometX - daisyX) * cometFactor;
+        const targetY = daisyY + (cometY - daisyY) * cometFactor;
+
+        const k = cometFactor > 0.45 ? p.followSpeed : 9.2 + (1 - p.trailT) * 5.8;
+        const lerp = 1 - Math.exp(-k * dt);
+        p.x += (targetX - p.x) * lerp;
+        p.y += (targetY - p.y) * lerp;
+
+        // Comet head is crisp bright white; trailing end tapers cleanly to subtle specks
+        const cometAlpha = Math.max(0.08, Math.pow(1 - p.trailT, 1.35) * 0.95);
+        const blendedAlpha = p.maxLife * (1 - cometFactor) + cometAlpha * cometFactor;
+        const targetAlpha = active ? blendedAlpha : 0;
+        p.alpha += (targetAlpha - p.alpha) * (1 - Math.exp(-14 * dt));
+
+        // Character scramble: comet tail degrades 0/1 -> : -> . down the curved wake; daisy shimmers cleanly
+        if (now >= p.nextFlip) {
+          if (cometFactor > 0.45) {
+            p.ch = p.trailT > 0.68 ? '.' : p.trailT > 0.38 ? ':' : Math.random() > 0.5 ? '1' : '0';
+          } else if (p.tier === 2) {
+            p.ch = Math.random() > 0.14 ? (p.ch === '0' ? '1' : '0') : ':';
+          } else if (p.tier === 1) {
+            p.ch = Math.random() > 0.35 ? ':' : '.';
+          } else {
+            p.ch = '.';
+          }
+          p.nextFlip = now + (cometFactor > 0.45 ? 60 : 200) + Math.random() * 260;
+        }
       }
 
-      if (alpha <= 0.008) continue;
-      const sz = p.baseSize * scale;
-      const half = sz * 0.5;
-      ctx.globalAlpha = Math.min(1, alpha);
-      ctx.drawImage(p.sprite, p.x - half, p.y - half, sz, sz);
-      markDirty(p.x, p.y, half);
+      if (p.alpha <= 0.015) continue;
+      anyVisible = true;
+      ctx.globalAlpha = Math.min(1, p.alpha);
+      // Signature Mint + Coral billowing comet tail while moving; Mint petals + Coral center when Daisy blooms!
+      const drawCol = cometFactor > 0.5 ? p.cometColor : p.color;
+      ctx.drawImage(SPRITES[`${drawCol}_${p.ch}`], p.x - halfW, p.y - halfH, drawW, drawH);
+      markDirty(p.x, p.y, halfH);
     }
     ctx.globalAlpha = 1;
 
-    if (trail.length > 0 || blossom.length > 0) {
+    if (anyVisible || (active && fadeState === 'active')) {
       dirtyMinX = nextMinX;
       dirtyMinY = nextMinY;
       dirtyMaxX = nextMaxX;
@@ -1325,7 +1278,7 @@ function initCustomCursor() {
       ctx.clearRect(0, 0, w, h);
       hasDirty = false;
       canvas.style.display = 'none';
-      blossomPhase = 'idle';
+      fadeState = 'idle';
       rafId = null;
     }
   }
@@ -1335,49 +1288,57 @@ function initCustomCursor() {
     (e) => {
       if (e.pointerType !== 'mouse') return;
       const now = performance.now();
-      if (lastX === -999) {
-        lastX = e.clientX;
-        lastY = e.clientY;
-        return;
-      }
+      const firstEntry = !active || fadeState !== 'active';
 
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist > 2) {
-        if (blossomPhase === 'bloom') releaseBlossomToWind();
-
-        // Evenly spaced 0/1 binary sampling (~16px per digit)
-        carryDist += dist;
-        const step = 16;
-        if (carryDist >= step) {
-          const count = Math.min(3, Math.floor(carryDist / step));
-          for (let i = 1; i <= count; i++) {
-            const frac = i / count;
-            spawnTrail(lastX + dx * frac, lastY + dy * frac, dx, dy, now);
+      if (prevMouseX !== -999) {
+        const dx = e.clientX - prevMouseX;
+        const dy = e.clientY - prevMouseY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1) {
+          const dtMs = Math.max(4, now - lastMoveTime);
+          const instSpeed = (dist / dtMs) * 1000;
+          pointerSpeed = pointerSpeed * 0.5 + Math.min(instSpeed, 2400) * 0.5;
+          // Push evenly spaced historical path points (~12px apart) so the comet tail stretches long and wide across sweeps
+          const steps = Math.min(4, Math.max(1, Math.floor(dist / 12)));
+          for (let s = 1; s <= steps; s++) {
+            const f = s / steps;
+            pushPathPoint(prevMouseX + dx * f, prevMouseY + dy * f);
           }
-          carryDist %= step;
-          startLoop();
         }
-        lastX = e.clientX;
-        lastY = e.clientY;
-
-        // Assemble into the PEACEMINUSONE missing-petal binary daisy ~260ms after cursor pauses
-        clearTimeout(pauseTimer);
-        const px = e.clientX;
-        const py = e.clientY;
-        pauseTimer = setTimeout(() => {
-          bloomDaisyAt(px, py);
-        }, 260);
       }
+
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      prevMouseX = mouseX;
+      prevMouseY = mouseY;
+      lastMoveTime = now;
+
+      if (firstEntry) {
+        cometFactor = 1;
+        resetPathAt(mouseX, mouseY);
+        for (const p of flock) {
+          p.x = mouseX + (Math.random() - 0.5) * 12;
+          p.y = mouseY + (Math.random() - 0.5) * 12;
+          p.alpha = 0;
+          p.ch = p.baseCh;
+        }
+      }
+
+      active = true;
+      fadeState = 'active';
+      startLoop();
     },
     { passive: true }
   );
 
   document.addEventListener('pointerleave', () => {
-    clearTimeout(pauseTimer);
-    releaseBlossomToWind();
+    active = false;
+    prevMouseX = -999;
+    prevMouseY = -999;
+    if (fadeState === 'active') {
+      fadeState = 'dissolving';
+      dissolveStart = performance.now();
+    }
   });
 }
 
@@ -1851,7 +1812,7 @@ function renderProjectDetail(slug) {
                     <div class="globe-iata">HAN</div>
                     <div class="globe-city-sub">Hà Nội</div>
                   </div>
-                  <div class="globe-route-line"><span></span>✈<span></span></div>
+                  <div class="globe-route-line"><span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span></span></div>
                   <div style="text-align:right;">
                     <div class="globe-iata" id="pg-dest-code">SGN</div>
                     <div class="globe-city-sub" id="pg-dest-name">TP. Hồ Chí Minh</div>
