@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS } from './data/projects.js?v=20261218e';
+import { PROFILE, PROJECTS } from './data/projects.js?v=20261218f';
 
 const mainEl = document.getElementById('main-content');
 const headerEl = document.getElementById('site-header');
@@ -933,7 +933,7 @@ function initHeroParticles() {
   });
 }
 
-// ==================== FOUR-LEAF CLOVER 0/1 CURSOR (BLOOM -> ONE-DIRECTIONAL BREEZE -> WIND DRIFT) ====================
+// ==================== MICRO-STARDUST & 4-POINT SPARKLE (✦) CURSOR ====================
 function initCustomCursor() {
   if (prefersReducedMotion || !window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
   const canvas = document.getElementById('cursor-binary-trail');
@@ -943,7 +943,7 @@ function initCustomCursor() {
 
   let w = 0;
   let h = 0;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2); // Razor-sharp 2x Retina (with dirty-rect clear + auto-hide when idle!)
+  const dpr = Math.min(window.devicePixelRatio || 1, 2); // Razor-sharp 2x Retina + dirty-rect clear + auto-hide when idle
 
   function resize() {
     w = window.innerWidth;
@@ -953,180 +953,150 @@ function initCustomCursor() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
-  canvas.style.display = 'none'; // Zero GPU compositing cost when idle!
+  canvas.style.display = 'none'; // Zero GPU compositing cost when idle
   window.addEventListener('resize', resize, { passive: true });
 
-  // Pre-render crisp 2x Retina offscreen 0/1 glyph sprites WITH baked neon glow ONCE (zero runtime shadowBlur -> silky 60fps!)
+  // Pre-render crisp 2x Retina pinpoint starlight sprites (white-hot center + tight luminous aura, zero runtime blur!)
   const PALETTE = ['#00E5B8', '#74FFE3', '#FF5A36', '#FF9F7A', '#F5F5F0', '#FFFFFF'];
-  const SPRITE_PX = 40;
+  const SPRITE_PX = 24;
   const SPRITES = {};
   for (const col of PALETTE) {
-    for (const ch of ['0', '1']) {
-      const sc = document.createElement('canvas');
-      sc.width = SPRITE_PX;
-      sc.height = SPRITE_PX;
-      const sctx = sc.getContext('2d');
-      sctx.textAlign = 'center';
-      sctx.textBaseline = 'middle';
-      sctx.shadowColor = col;
-      sctx.shadowBlur = 9;
-      sctx.fillStyle = col;
-      sctx.font = '700 17px "Space Mono", monospace';
-      sctx.fillText(ch, SPRITE_PX / 2, SPRITE_PX / 2);
-      // Crisp second core pass so the glyph stays razor-sharp inside its baked neon halo
-      sctx.shadowBlur = 0;
-      sctx.fillText(ch, SPRITE_PX / 2, SPRITE_PX / 2);
-      SPRITES[`${col}_${ch}`] = sc;
-    }
+    const sc = document.createElement('canvas');
+    sc.width = SPRITE_PX;
+    sc.height = SPRITE_PX;
+    const sctx = sc.getContext('2d');
+    const mid = SPRITE_PX / 2;
+    const g = sctx.createRadialGradient(mid, mid, 0, mid, mid, mid);
+    g.addColorStop(0, '#FFFFFF');
+    g.addColorStop(0.24, col);
+    g.addColorStop(0.55, `${col}44`);
+    g.addColorStop(1, `${col}00`);
+    sctx.fillStyle = g;
+    sctx.beginPath();
+    sctx.arc(mid, mid, mid, 0, Math.PI * 2);
+    sctx.fill();
+    SPRITES[col] = sc;
   }
 
-  // Pre-rendered volumetric radial clover halo (drawn in 1 single drawImage call)
-  const HALO_SIZE = 168;
+  // Pre-rendered optical 4-point celestial sparkle (✦) flare halo (1 single drawImage call!)
+  const HALO_SIZE = 120;
   const haloCanvas = document.createElement('canvas');
   haloCanvas.width = HALO_SIZE;
   haloCanvas.height = HALO_SIZE;
   (() => {
     const hctx = haloCanvas.getContext('2d');
     const mid = HALO_SIZE / 2;
-    const tilt = 0.09;
-    const angles = [-Math.PI * 0.5 + tilt, tilt, Math.PI * 0.5 + tilt, Math.PI + tilt];
     hctx.globalCompositeOperation = 'lighter';
-    for (const rot of angles) {
-      const lx = mid + Math.cos(rot) * 28;
-      const ly = mid + Math.sin(rot) * 28;
-      const g = hctx.createRadialGradient(lx, ly, 0, lx, ly, 40);
-      g.addColorStop(0, 'rgba(0, 229, 184, 0.2)');
-      g.addColorStop(0.55, 'rgba(0, 229, 184, 0.055)');
-      g.addColorStop(1, 'rgba(0, 229, 184, 0)');
-      hctx.fillStyle = g;
-      hctx.beginPath();
-      hctx.arc(lx, ly, 40, 0, Math.PI * 2);
-      hctx.fill();
-    }
-    const cg = hctx.createRadialGradient(mid, mid, 0, mid, mid, 20);
-    cg.addColorStop(0, 'rgba(255, 90, 54, 0.22)');
-    cg.addColorStop(1, 'rgba(255, 90, 54, 0)');
+
+    // Soft center Mint -> Coral optical bloom
+    const cg = hctx.createRadialGradient(mid, mid, 0, mid, mid, 28);
+    cg.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+    cg.addColorStop(0.26, 'rgba(0, 229, 184, 0.2)');
+    cg.addColorStop(0.6, 'rgba(255, 159, 122, 0.06)');
+    cg.addColorStop(1, 'rgba(0, 229, 184, 0)');
     hctx.fillStyle = cg;
     hctx.beginPath();
-    hctx.arc(mid, mid, 20, 0, Math.PI * 2);
+    hctx.arc(mid, mid, 28, 0, Math.PI * 2);
     hctx.fill();
-  })();
 
-  // Verified 1:1 Canva-style Four-Leaf Clover: + rosette tilted ~5° CW, arc-length heart leaves + graceful 7:30 Bezier stem
-  const CLOVER_HEART_POLY = (() => {
-    const poly = [];
-    const N = 240;
-    const tStart = -Math.PI + 0.46;
-    const tEnd = Math.PI - 0.46;
-    let totalLen = 0;
-    for (let i = 0; i <= N; i++) {
-      const t = tStart + (i / N) * (tEnd - tStart);
-      const x = 16 * Math.pow(Math.sin(t), 3) * 0.8;
-      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t) + 17;
-      if (i > 0) totalLen += Math.hypot(x - poly[i - 1].x, y - poly[i - 1].y);
-      poly.push({ x, y, len: totalLen });
-    }
-    return { poly, totalLen };
+    // Concave 4-point needle flare (✦)
+    const drawNeedle = (rx, ry, fill) => {
+      hctx.beginPath();
+      hctx.moveTo(mid, mid - ry);
+      hctx.quadraticCurveTo(mid + rx * 0.08, mid - ry * 0.08, mid + rx, mid);
+      hctx.quadraticCurveTo(mid + rx * 0.08, mid + ry * 0.08, mid, mid + ry);
+      hctx.quadraticCurveTo(mid - rx * 0.08, mid + ry * 0.08, mid - rx, mid);
+      hctx.quadraticCurveTo(mid - rx * 0.08, mid - ry * 0.08, mid, mid - ry);
+      hctx.closePath();
+      hctx.fillStyle = fill;
+      hctx.fill();
+    };
+    drawNeedle(30, 39, 'rgba(0, 229, 184, 0.16)');
+    drawNeedle(22, 29, 'rgba(255, 255, 255, 0.28)');
   })();
-
-  function sampleHeartArc(targetDist) {
-    const { poly } = CLOVER_HEART_POLY;
-    for (let i = 1; i < poly.length; i++) {
-      if (poly[i].len >= targetDist) {
-        const a = poly[i - 1];
-        const b = poly[i];
-        const f = (targetDist - a.len) / Math.max(1e-6, b.len - a.len);
-        return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
-      }
-    }
-    return poly[poly.length - 1];
-  }
 
   let blossomCx = 0;
   let blossomCy = 0;
 
-  function buildCloverTargets(cx, cy) {
+  // Verified razor-sharp 4-point Sparkle (✦) constellation: concave astroid + tapering axial rays + orbital stardust
+  function buildSparkleTargets(cx, cy) {
     const targets = [];
-    const S = 1.72; // CSS scale matching verified 2x Retina clover-v5 (~54px radius)
-    const tilt = 0.09; // ~5° clockwise tilt (12:15, 3:15, 6:15, 9:15)
-    const leafAngles = [
-      -Math.PI * 0.5 + tilt, // Top (~12:15)
-      0 + tilt, // Right (~3:15)
-      Math.PI * 0.5 + tilt, // Bottom (~6:15)
-      Math.PI + tilt, // Left (~9:15)
-    ];
-    // Windward detach order (Left -> Top -> Bottom -> Right) into rightward breeze
-    const windOrder = [1, 3, 2, 0];
+    const Rx = 29;
+    const Ry = 38;
 
-    // Single white-hot center jewel
+    // 1. Center white-hot diamond core
     targets.push({
       tx: cx,
       ty: cy,
-      isStem: false,
-      isCenter: true,
-      shell: 0,
-      leafIndex: 0,
-      windRank: 4,
-      tipFactor: 0.08,
+      color: '#FFFFFF',
+      baseSize: 12.5,
+      maxLife: 1.0,
+      distNorm: 0,
+      windRank: 2,
     });
 
-    // 2 nested heart shells per leaf (lean 85-particle budget for silky 60fps)
-    const shells = [
-      { rScale: 1.0, count: 16, shell: 0 }, // crisp bright outer heart rim
-      { rScale: 0.65, count: 5, shell: 1 }, // warm luminous inner glow
-    ];
+    // 2. Concave 4-point astroid contour (36 fine specks tapering sharper toward the 4 needle tips)
+    const perQuad = 9;
+    let idx = 0;
+    for (let q = 0; q < 4; q++) {
+      const t0 = q * (Math.PI / 2);
+      for (let i = 0; i < perQuad; i++) {
+        const t = t0 + (i / perQuad) * (Math.PI / 2);
+        const ct = Math.cos(t);
+        const st = Math.sin(t);
+        const rx = Rx * ct * ct * ct;
+        const ry = Ry * st * st * st;
+        const distNorm = Math.min(1, Math.hypot(rx / Rx, ry / Ry));
+        const color =
+          distNorm > 0.82 ? '#FFFFFF' : idx % 3 === 0 ? '#FF9F7A' : idx % 2 === 0 ? '#74FFE3' : '#00E5B8';
 
-    for (let k = 0; k < 4; k++) {
-      const rot = leafAngles[k];
-      const cosR = Math.cos(rot);
-      const sinR = Math.sin(rot);
-
-      for (const { rScale, count, shell } of shells) {
-        for (let i = 0; i < count; i++) {
-          const d = (i / (count - 1)) * CLOVER_HEART_POLY.totalLen;
-          const { x: hx0, y: hy0 } = sampleHeartArc(d);
-          const hx = hx0 * rScale;
-          const hy = hy0 * rScale + (1 - rScale) * 5.0;
-          const px = hx * S;
-          const py = (hy + 2.0) * S;
-          const rx = py * cosR - px * sinR;
-          const ry = py * sinR + px * cosR;
-
-          targets.push({
-            tx: cx + rx,
-            ty: cy + ry,
-            isStem: false,
-            isCenter: false,
-            shell,
-            leafIndex: k,
-            windRank: windOrder[k],
-            tipFactor: Math.min(1, hy0 / 29),
-          });
-        }
+        targets.push({
+          tx: cx + rx,
+          ty: cy + ry,
+          color,
+          baseSize: 7.4 - distNorm * 2.8, // tapers fine toward tips
+          maxLife: 0.94 - distNorm * 0.14,
+          distNorm,
+          windRank: rx < 0 ? 0 : rx < 12 ? 1 : 2,
+        });
+        idx++;
       }
     }
 
-    // Graceful 10-point quadratic Bezier stem sweeping out the 7:30 diagonal gap
-    const p0x = -5;
-    const p0y = 5;
-    const p1x = -29;
-    const p1y = 27;
-    const p2x = -40;
-    const p2y = 69;
-    for (let i = 1; i <= 10; i++) {
-      const s = i / 10;
-      const u = 1 - s;
-      const sx = u * u * p0x + 2 * u * s * p1x + s * s * p2x;
-      const sy = u * u * p0y + 2 * u * s * p1y + s * s * p2y;
+    // 3. Axial starlight rays radiating cleanly to the 4 needle points
+    for (const f of [0.24, 0.46, 0.68, 0.88]) {
+      const sz = 7.4 - f * 2.6;
+      const vCol = f > 0.72 ? '#FFFFFF' : '#74FFE3';
+      const hCol = f > 0.72 ? '#FFFFFF' : '#FF9F7A';
+      const alpha = 0.94 - f * 0.18;
+      targets.push({ tx: cx, ty: cy - Ry * f, color: vCol, baseSize: sz, maxLife: alpha, distNorm: f, windRank: 1 });
+      targets.push({ tx: cx, ty: cy + Ry * f, color: vCol, baseSize: sz, maxLife: alpha, distNorm: f, windRank: 1 });
+      targets.push({ tx: cx - Rx * f, ty: cy, color: hCol, baseSize: sz * 0.95, maxLife: alpha * 0.94, distNorm: f, windRank: 0 });
+      targets.push({ tx: cx + Rx * f, ty: cy, color: hCol, baseSize: sz * 0.95, maxLife: alpha * 0.94, distNorm: f, windRank: 2 });
+    }
+
+    // 4. 10 delicate surrounding micro-stardust specks for celestial depth
+    const dust = [
+      [-14, -16, '#F5F5F0'],
+      [15, -18, '#00E5B8'],
+      [-16, 13, '#FF9F7A'],
+      [13, 15, '#74FFE3'],
+      [-8, -26, '#74FFE3'],
+      [9, 25, '#FF9F7A'],
+      [20, -6, '#F5F5F0'],
+      [-19, 6, '#00E5B8'],
+      [7, -24, '#FF9F7A'],
+      [-9, 23, '#00E5B8'],
+    ];
+    for (const [dx, dy, color] of dust) {
       targets.push({
-        tx: cx + sx,
-        ty: cy + sy,
-        isStem: true,
-        isCenter: false,
-        shell: 0,
-        leafIndex: 4,
-        windRank: 0,
-        tipFactor: 0.25 + s * 0.55,
+        tx: cx + dx,
+        ty: cy + dy,
+        color,
+        baseSize: 4.8,
+        maxLife: 0.72,
+        distNorm: 0.85,
+        windRank: dx < 0 ? 0 : 2,
       });
     }
 
@@ -1144,31 +1114,30 @@ function initCustomCursor() {
   let blossomPhase = 'idle'; // idle | bloom | wind
   let bloomStart = 0;
 
-  const trailColors = ['#00E5B8', '#00E5B8', '#74FFE3', '#FF5A36', '#FF9F7A', '#F5F5F0'];
+  const trailColors = ['#00E5B8', '#74FFE3', '#F5F5F0', '#FFFFFF', '#FF9F7A', '#FF5A36'];
 
-  // Spawn evenly along the cursor glide path with calm laminar velocity (100% time-based, 60Hz & 120Hz identical)
+  // Spawn ultra-fine 1-2px luminous stardust along the cursor glide path (100% time-based, 60Hz & 120Hz identical)
   function spawnTrail(x, y, vx, vy, now) {
     const color = trailColors[Math.floor(Math.random() * trailColors.length)];
-    const ch = Math.random() > 0.5 ? '1' : '0';
-    // Tiny gentle perpendicular scatter (±4px) so digits form a sleek calligraphic ribbon, not jittery noise
     const speed = Math.hypot(vx, vy) || 1;
     const nx = -vy / speed;
     const ny = vx / speed;
-    const perp = (Math.random() - 0.5) * 8;
-    const clampedSpeed = Math.min(speed, 45);
-    const glideScale = (clampedSpeed / speed) * 2.1;
+    const perp = (Math.random() - 0.5) * 9;
+    const clampedSpeed = Math.min(speed, 44);
+    const glideScale = (clampedSpeed / speed) * 1.9;
 
     trail.push({
       x: x + nx * perp,
       y: y + ny * perp,
-      vx: vx * glideScale + nx * perp * 2.2,
-      vy: vy * glideScale + ny * perp * 2.2 - 8, // gentle upward ember lift
-      sprite: SPRITES[`${color}_${ch}`],
-      baseSize: 15.5 + Math.random() * 3.5,
+      vx: vx * glideScale + nx * perp * 2.0,
+      vy: vy * glideScale + ny * perp * 2.0 - 9, // whisper-soft upward starlight lift
+      sprite: SPRITES[color],
+      baseSize: 5.5 + Math.random() * 4.2,
       born: now,
-      dur: 560 + Math.random() * 200,
+      dur: 520 + Math.random() * 220,
+      phase: Math.random() * Math.PI * 2,
     });
-    if (trail.length > 38) trail.shift();
+    if (trail.length > 44) trail.shift();
   }
 
   function releaseBlossomToWind() {
@@ -1177,72 +1146,32 @@ function initCustomCursor() {
     blossomPhase = 'wind';
     for (const p of blossom) {
       if (!p.windStart) {
-        p.windStart = now + Math.random() * 80;
+        p.windStart = now + Math.random() * 60;
         p.bx = p.x;
         p.by = p.y;
-        p.windDur = 460 + Math.random() * 180;
+        p.windDur = 440 + Math.random() * 160;
       }
     }
   }
 
-  function bloomCloverAt(cx, cy) {
+  function bloomSparkleAt(cx, cy) {
     if (blossom.length > 0) releaseBlossomToWind();
 
     blossomCx = cx;
     blossomCy = cy;
-    const pts = buildCloverTargets(cx, cy);
+    const pts = buildSparkleTargets(cx, cy);
     const now = performance.now();
     blossomPhase = 'bloom';
     bloomStart = now;
 
-    pts.forEach((pt, idx) => {
-      // Holographic palette: white-hot specular tips + Mint contour + warm Coral inner core
-      let color = '#00E5B8';
-      if (pt.isCenter) {
-        color = '#FFFFFF';
-      } else if (pt.isStem) {
-        color = idx % 3 === 0 ? '#74FFE3' : '#00E5B8';
-      } else if (pt.shell === 2) {
-        color = idx % 2 === 0 ? '#FF5A36' : '#FF9F7A';
-      } else if (pt.shell === 1) {
-        color = idx % 3 === 0 ? '#FF9F7A' : '#00E5B8';
-      } else if (pt.tipFactor > 0.91 && idx % 2 === 0) {
-        color = '#FFFFFF';
-      } else if (pt.tipFactor > 0.78) {
-        color = idx % 3 === 0 ? '#F5F5F0' : '#74FFE3';
-      } else if (idx % 4 === 0) {
-        color = '#74FFE3';
-      }
-
-      const size = pt.isCenter
-        ? 5.2
-        : pt.isStem
-        ? 3.9 + pt.tipFactor * 1.0
-        : pt.shell === 0
-        ? 4.6
-        : pt.shell === 1
-        ? 4.0
-        : 3.6;
-
-      const maxLife = pt.isCenter
-        ? 1.0
-        : pt.isStem
-        ? 0.88
-        : pt.shell === 0
-        ? 0.96
-        : pt.shell === 1
-        ? 0.68
-        : 0.5;
-
-      const ch = Math.random() > 0.5 ? '1' : '0';
-      // Start softly scattered around the clover and assemble smoothly inward into exact heart-leaf positions
+    pts.forEach((pt) => {
       const scatterAng = Math.random() * Math.PI * 2;
-      const scatterDist = 26 + Math.random() * 38;
+      const scatterDist = 22 + Math.random() * 34;
       const sx = pt.tx + Math.cos(scatterAng) * scatterDist;
       const sy = pt.ty + Math.sin(scatterAng) * scatterDist;
-      const bloomDelay = Math.random() * 140;
-      // Assemble (~0.55s) -> stay clearly visible for ~2.7s -> then dissolve smoothly in the wind
-      const holdUntil = 3250 + pt.windRank * 110 + (1 - pt.tipFactor) * 160 + Math.random() * 90;
+      const bloomDelay = Math.random() * 120;
+      // Assemble (~0.52s) -> shimmer calmly for ~2.4s -> dissolve smoothly into wind mist
+      const holdUntil = 2950 + pt.windRank * 105 + (1 - pt.distNorm) * 150 + Math.random() * 85;
 
       blossom.push({
         x: sx,
@@ -1253,17 +1182,17 @@ function initCustomCursor() {
         ty: pt.ty,
         bx: pt.tx,
         by: pt.ty,
-        sprite: SPRITES[`${color}_${ch}`],
-        baseSize: size * 2.65,
-        maxLife,
+        sprite: SPRITES[pt.color],
+        baseSize: pt.baseSize,
+        maxLife: pt.maxLife,
         born: now + bloomDelay,
-        bloomDur: 560,
+        bloomDur: 520,
         windAt: now + holdUntil,
         windStart: 0,
-        windDur: 880 + Math.random() * 260,
-        windDx: 54 + Math.random() * 44,
-        windDy: 14 + Math.random() * 24,
-        curveAmp: (Math.random() - 0.35) * 12,
+        windDur: 860 + Math.random() * 240,
+        windDx: 52 + Math.random() * 42,
+        windDy: -10 + Math.random() * 24, // gentle upward-right night breeze
+        curveAmp: (Math.random() - 0.5) * 11,
         phase: Math.random() * Math.PI * 2,
       });
     });
@@ -1434,9 +1363,9 @@ function initCustomCursor() {
       if (dist > 2) {
         if (blossomPhase === 'bloom') releaseBlossomToWind();
 
-        // Evenly spaced calligraphic distance sampling (~18px per digit) instead of jittery timer bursts
+        // Evenly spaced luminous stardust sampling (~12px per speck)
         carryDist += dist;
-        const step = 18;
+        const step = 12;
         if (carryDist >= step) {
           const count = Math.min(3, Math.floor(carryDist / step));
           for (let i = 1; i <= count; i++) {
@@ -1449,12 +1378,12 @@ function initCustomCursor() {
         lastX = e.clientX;
         lastY = e.clientY;
 
-        // Gather into a refined Four-Leaf Clover ~260ms after cursor pauses
+        // Assemble into a 4-point celestial Sparkle (✦) ~260ms after cursor pauses
         clearTimeout(pauseTimer);
         const px = e.clientX;
         const py = e.clientY;
         pauseTimer = setTimeout(() => {
-          bloomCloverAt(px, py);
+          bloomSparkleAt(px, py);
         }, 260);
       }
     },
