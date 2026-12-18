@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS } from './data/projects.js?v=20261218q';
+import { PROFILE, PROJECTS } from './data/projects.js?v=20261218r';
 
 const mainEl = document.getElementById('main-content');
 const headerEl = document.getElementById('site-header');
