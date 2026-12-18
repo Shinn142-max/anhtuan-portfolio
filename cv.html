@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV — Pham Anh Tuan | Product &amp; UI/UX Designer (FOLIO 27)</title>
+    <meta
+      name="description"
+      content="Curriculum Vitae of Pham Anh Tuan — Product & UI/UX Designer with 4.5+ years of experience across B2E Enterprise SaaS, Consumer AI, and Web3 products."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='10' fill='%2309090B'/%3E%3Cpath d='M10 38C14 28 19 16 24 10C28.5 15.5 32.5 23.5 35.5 30.5' stroke='%23F5F5F0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 17.5C13 15 16.5 14 19.8 13.8' stroke='%23F5F5F0' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M28.2 13.8C32 14 35.5 15 39 17.2' stroke='%23F5F5F0' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16.5 27.8C20.5 25.2 24 25.5 24 30.5V38.5' stroke='%2300E5B8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --page-bg: #e7e7e3;
+        --sheet-bg: #ffffff;
+        --surface: #f6f6f3;
+        --surface-ai: #f0faf7;
+        --border: #e4e4e0;
+        --border-strong: #d0d0ca;
+        --ink: #09090b;
+        --ink-secondary: #3f3f46;
+        --ink-muted: #52525b;
+        --mint: #007a62;
+        --mint-bright: #00a884;
+        --mint-soft: rgba(0, 122, 98, 0.08);
+        --coral: #c83e1d;
+        --coral-soft: rgba(200, 62, 29, 0.08);
+        --logo-stroke: #09090b;
+        --logo-accent: #009c7d;
+        --cta-bg: #09090b;
+        --cta-fg: #ffffff;
+        --cta-accent: #00e5b8;
+        --shadow: 0 24px 64px rgba(9, 9, 11, 0.12), 0 2px 8px rgba(9, 9, 11, 0.06);
+      }
+
+      html[data-theme='dark'] {
+        --page-bg: #050507;
+        --sheet-bg: #09090b;
+        --surface: #121216;
+        --surface-ai: #0d1816;
+        --border: #232329;
+        --border-strong: #32323a;
+        --ink: #f5f5f0;
+        --ink-secondary: #d4d4d8;
+        --ink-muted: #a1a1aa;
+        --mint: #00e5b8;
+        --mint-bright: #00e5b8;
+        --mint-soft: rgba(0, 229, 184, 0.1);
+        --coral: #ff6b47;
+        --coral-soft: rgba(255, 90, 54, 0.12);
+        --logo-stroke: #f5f5f0;
+        --logo-accent: #00e5b8;
+        --cta-bg: #00e5b8;
+        --cta-fg: #09090b;
+        --cta-accent: #09090b;
+        --shadow: 0 28px 72px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--page-bg);
+        color: var(--ink);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--mint-bright);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+
+      /* Floating action bar (screen only) */
+      .cv-toolbar {
+        position: sticky;
+        top: 16px;
+        z-index: 20;
+        max-width: 210mm;
+        margin: 18px auto 14px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: rgba(9, 9, 11, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: #f5f5f0;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+      }
+
+      .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toolbar-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #d4d4d8;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+
+      .toolbar-back:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+      }
+
+      .toolbar-tag {
+        font-family: 'Space Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: #a1a1aa;
+        padding-left: 8px;
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-family: 'Inter', sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        color: #f5f5f0;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      }
+
+      .btn-pill:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      .btn-pill-primary {
+        background: #00e5b8;
+        color: #09090b;
+        border-color: #00e5b8;
+      }
+
+      .btn-pill-primary:hover {
+        background: #2ef2cb;
+        border-color: #2ef2cb;
+      }
+
+      /* A4 Sheet */
+      .cv-sheet {
+        width: 210mm;
+        min-height: 297mm;
+        max-height: 297mm;
+        margin: 0 auto 36px;
+        padding: 12.5mm 13.5mm 11.5mm;
+        background: var(--sheet-bg);
+        color: var(--ink);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 9.5px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Subtle FOLIO 27 top accent bar */
+      .cv-sheet::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3.5px;
+        background: linear-gradient(90deg, var(--mint-bright) 0%, var(--mint-bright) 68%, var(--coral) 68%, var(--coral) 100%);
+      }
+
+      /* Header */
+      .cv-header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: start;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .identity-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .cv-name {
+        margin: 0;
+        font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+        font-size: 21.5px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
+        white-space: nowrap;
+        color: var(--ink);
+      }
+
+      .cv-role-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .cv-role {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--mint);
+        letter-spacing: -0.01em;
+      }
+
+      .cv-role-sep {
+        color: var(--border-strong);
+        font-size: 11px;
+      }
+
+      .cv-exp-badge {
+        font-family: 'Space Mono', monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ink-secondary);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 2px 7px;
+        border-radius: 999px;
+      }
+
+      .contact-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+        text-align: right;
+        font-size: 10.4px;
+        color: var(--ink-secondary);
+      }
+
+      /* Full-width Interactive Portfolio Spotlight Banner */
+      .portfolio-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: #09090b;
+        color: #f5f5f0;
+        border: 1px solid #1f1f24;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.16s ease, border-color 0.16s ease;
+      }
+
+      html[data-theme='dark'] .portfolio-banner {
+        background: linear-gradient(90deg, #0d1d1a 0%, #121218 100%);
+        border-color: rgba(0, 229, 184, 0.35);
+      }
+
+      .portfolio-banner:hover {
+        transform: translateY(-1px);
+        border-color: #00e5b8;
+      }
+
+      .portfolio-banner-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+      }
+
+      .portfolio-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #00e5b8;
+        box-shadow: 0 0 0 3px rgba(0, 229, 184, 0.22);
+        flex-shrink: 0;
+      }
+
+      .portfolio-banner-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+      }
+
+      .portfolio-banner-kicker {
+        font-family: 'Space Mono', monospace;
+        font-size: 8.6px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #00e5b8;
+      }
+
+      .portfolio-banner-url {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 11.4px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.01em;
+      }
+
+      .portfolio-banner-url span {
+        font-weight: 500;
+        color: #a1a1aa;
+        font-size: 10px;
+        margin-left: 6px;
+      }
+
+      .portfolio-banner-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5.5px 11px;
+        border-radius: 6px;
+        background: #00e5b8;
+        color: #09090b;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 10.2px;
+        font-weight: 800;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .contact-item {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        line-height: 1.3;
+      }
+
+      .contact-item svg {
+        color: var(--mint);
+        flex-shrink: 0;
+      }
+
+      /* Summary & KPI Strip */
+      .summary-text {
+        margin: 0;
+        font-size: 10.8px;
+        line-height: 1.5;
+        color: var(--ink-secondary);
+      }
+
+      .summary-text strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .kpi-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 9px;
+      }
+
+      .kpi-value {
+        font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+        font-size: 14.5px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      .kpi-value.is-mint {
+        color: var(--mint);
+      }
+
+      .kpi-value.is-coral {
+        color: var(--coral);
+      }
+
+      .kpi-label {
+        margin-top: 2px;
+        font-size: 9.5px;
+        line-height: 1.25;
+        color: var(--ink-muted);
+      }
+
+      /* Main 2-column editorial layout */
+      .cv-body {
+        display: grid;
+        grid-template-columns: 1fr 60mm;
+        gap: 14px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .cv-main,
+      .cv-side {
+        display: flex;
+        flex-direction: column;
+        gap: 9.5px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-title {
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Space Mono', monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .section-num {
+        color: var(--mint);
+      }
+
+      .section-note {
+        font-family: 'Space Mono', monospace;
+        font-size: 9px;
+        color: var(--ink-muted);
+      }
+
+      /* Experience */
+      .exp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7.5px;
+      }
+
+      .exp-item {
+        position: relative;
+        padding-left: 11px;
+        border-left: 1.5px solid var(--border-strong);
+      }
+
+      .exp-item.is-current {
+        border-left-color: var(--mint-bright);
+      }
+
+      .exp-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .exp-company {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .exp-role-inline {
+        font-weight: 600;
+        color: var(--ink-secondary);
+        font-size: 10.8px;
+      }
+
+      .exp-period {
+        font-family: 'Space Mono', monospace;
+        font-size: 9.2px;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .exp-bullets {
+        margin: 3.5px 0 0;
+        padding-left: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5px;
+      }
+
+      .exp-bullets li {
+        font-size: 10.2px;
+        line-height: 1.42;
+        color: var(--ink-secondary);
+      }
+
+      .exp-bullets strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Selected Projects Grid */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+
+      .proj-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 3.5px;
+        padding: 6.5px 8.5px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        transition: border-color 0.16s ease;
+      }
+
+      .proj-card:hover {
+        border-color: var(--mint-bright);
+      }
+
+      .proj-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .proj-title {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .proj-title svg {
+        color: var(--mint);
+        flex-shrink: 0;
+      }
+
+      .proj-year {
+        font-family: 'Space Mono', monospace;
+        font-size: 9px;
+        color: var(--ink-muted);
+      }
+
+      .proj-desc {
+        margin: 0;
+        font-size: 9.6px;
+        line-height: 1.36;
+        color: var(--ink-secondary);
+      }
+
+      .proj-metric {
+        font-family: 'Space Mono', monospace;
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--mint);
+        letter-spacing: -0.01em;
+      }
+
+      /* Sidebar blocks */
+      .chip-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4.5px;
+      }
+
+      .chip {
+        font-size: 9.6px;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 3px 6.5px;
+        line-height: 1.2;
+      }
+
+      .ai-box {
+        background: var(--surface-ai);
+        border: 1px solid var(--border-strong);
+        border-left: 2.5px solid var(--mint-bright);
+        border-radius: 7px;
+        padding: 8px 9px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .ai-item {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 9.6px;
+        line-height: 1.3;
+      }
+
+      .ai-name {
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .ai-desc {
+        color: var(--ink-muted);
+        text-align: right;
+        font-size: 9.1px;
+      }
+
+      .edu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .edu-school {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 10.6px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      .edu-meta {
+        margin: 1.5px 0 0;
+        font-size: 9.5px;
+        color: var(--ink-secondary);
+        line-height: 1.3;
+      }
+
+      .edu-period {
+        font-family: 'Space Mono', monospace;
+        font-size: 8.8px;
+        color: var(--ink-muted);
+      }
+
+      .lang-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .lang-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 9.8px;
+      }
+
+      .lang-name {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .lang-level {
+        font-family: 'Space Mono', monospace;
+        font-size: 9px;
+        color: var(--ink-muted);
+      }
+
+      .clients-text {
+        margin: 0;
+        font-size: 9.5px;
+        line-height: 1.5;
+        color: var(--ink-secondary);
+      }
+
+      .cv-footer {
+        margin-top: auto;
+        padding-top: 7px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: 'Space Mono', monospace;
+        font-size: 8.8px;
+        color: var(--ink-muted);
+      }
+
+      .cv-footer a {
+        color: var(--mint);
+        font-weight: 700;
+      }
+
+      /* Print Rules — exact 1-page A4 */
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        html,
+        body {
+          background: var(--sheet-bg) !important;
+          width: 210mm;
+          height: 297mm;
+        }
+
+        .cv-toolbar {
+          display: none !important;
+        }
+
+        .cv-sheet {
+          margin: 0 !important;
+          border-radius: 0 !important;
+          box-shadow: none !important;
+          width: 210mm !important;
+          height: 297mm !important;
+          min-height: 297mm !important;
+          max-height: 297mm !important;
+          page-break-after: avoid;
+        }
+      }
+
+      @media screen and (max-width: 840px) {
+        .cv-toolbar {
+          margin: 12px;
+          flex-wrap: wrap;
+          border-radius: 16px;
+        }
+
+        .cv-sheet {
+          width: auto;
+          min-height: auto;
+          max-height: none;
+          margin: 0 12px 24px;
+          padding: 20px;
+        }
+
+        .cv-header,
+        .cv-body,
+        .kpi-strip,
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-grid {
+          align-items: flex-start;
+          text-align: left;
+        }
+
+        .contact-item {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Screen-only action bar -->
+    <div class="cv-toolbar" role="region" aria-label="CV controls">
+      <div class="toolbar-left">
+        <a href="./index.html" class="toolbar-back">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>Back to FOLIO 27</span>
+        </a>
+        <span class="toolbar-tag">A4 · 1-PAGE PRINT READY</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="theme-toggle" class="btn-pill" aria-label="Switch between Light Editorial and Obsidian Dark CV theme">
+          <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="theme-label">Obsidian Dark</span>
+        </button>
+
+        <button type="button" id="print-btn" class="btn-pill btn-pill-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect width="12" height="8" x="6" y="14" />
+          </svg>
+          <span>Export PDF (A4)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Single-Page A4 Curriculum Vitae -->
+    <main class="cv-sheet" id="cv-sheet">
+      <!-- Header -->
+      <header class="cv-header">
+        <div class="identity-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+              <path d="M10 38C14 28 19 16 24 10C28.5 15.5 32.5 23.5 35.5 30.5" stroke="var(--logo-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 17.5C13 15 16.5 14 19.8 13.8" stroke="var(--logo-stroke)" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M28.2 13.8C32 14 35.5 15 39 17.2" stroke="var(--logo-stroke)" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M16.5 27.8C20.5 25.2 24 25.5 24 30.5V38.5" stroke="var(--logo-accent)" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="cv-name">PHAM ANH TUAN</h1>
+            <div class="cv-role-row">
+              <span class="cv-role">Product &amp; UI/UX Designer</span>
+              <span class="cv-exp-badge">4.5+ Years · AI-Native Workflow</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <a href="mailto:Shinn140297@gmail.com">Shinn140297@gmail.com</a>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </div>
+          <div class="contact-item">
+            <span>+84 941 307 853</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </div>
+          <div class="contact-item">
+            <span>Nam Tu Liem, Hanoi, Vietnam</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Interactive Portfolio Spotlight Banner -->
+      <a class="portfolio-banner" href="https://shinn142-max.github.io/anhtuan-portfolio/" target="_blank" rel="noopener">
+        <div class="portfolio-banner-left">
+          <span class="portfolio-live-dot" aria-hidden="true"></span>
+          <div class="portfolio-banner-copy">
+            <span class="portfolio-banner-kicker">INTERACTIVE PORTFOLIO · FOLIO 27 (8 CASE STUDIES &amp; LIVE PROTOTYPES)</span>
+            <span class="portfolio-banner-url">
+              https://shinn142-max.github.io/anhtuan-portfolio/
+            </span>
+          </div>
+        </div>
+        <span class="portfolio-banner-btn">
+          <span>Open Live Portfolio</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </span>
+      </a>
+
+      <!-- Executive Summary -->
+      <p class="summary-text">
+        <strong>Product &amp; UI/UX Designer</strong> with <strong>4.5+ years</strong> of experience crafting scalable
+        <strong>B2E enterprise platforms</strong>, <strong>consumer AI products</strong>, and
+        <strong>high-growth Web3 mini-apps</strong>. Bridging UX architecture, production Figma design systems, and
+        AI-native prototyping (<strong>Figma MCP, Claude, Codex, Antigravity</strong>) to turn complex business workflows
+        into crisp, measurable digital experiences.
+      </p>
+
+      <!-- Verified Impact KPIs -->
+      <section class="kpi-strip" aria-label="Career impact metrics">
+        <div class="kpi-card">
+          <div class="kpi-value is-mint">+42% / -65%</div>
+          <div class="kpi-label">Eztrip booking completion &amp; approval time reduction</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">3M+ Users</div>
+          <div class="kpi-label">Catia Eduverse · #4 Trending Telegram (40K+ MAU)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value is-coral">1.2M+ Users</div>
+          <div class="kpi-label">Digesty AI Photo Studio · 21K+ Aicademy learners</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">36M+ Reach</div>
+          <div class="kpi-label">Playable Studio Telegram ecosystem (5+ shipped titles)</div>
+        </div>
+      </section>
+
+      <!-- Two-Column Editorial Body -->
+      <div class="cv-body">
+        <!-- Main Column -->
+        <div class="cv-main">
+          <!-- 01 Work Experience -->
+          <section aria-labelledby="sec-exp">
+            <div class="section-head">
+              <h2 class="section-title" id="sec-exp"><span class="section-num">01</span> Work Experience</h2>
+              <span class="section-note">2022 – PRESENT</span>
+            </div>
+
+            <div class="exp-list">
+              <article class="exp-item is-current">
+                <div class="exp-top">
+                  <h3 class="exp-company">FC Vietnam <span class="exp-role-inline">· Product Designer (Full-time)</span></h3>
+                  <span class="exp-period">Jul 2025 – Present</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>
+                    Architected end-to-end UX/UI &amp; design system for <strong>Eztrip (B2ETRIP)</strong> — a 7-module
+                    B2E corporate travel platform deployed to UAT for <strong>Vietcombank</strong> — plus its
+                    <strong>Apple Liquid Glass</strong> redesign (<strong>+42% completion</strong>, <strong>-65% approval
+                    time</strong>, booking cut from <strong>45m → 12m</strong>).
+                  </li>
+                  <li>
+                    Designed an internal <strong>CRM &amp; ERP workspace</strong> serving <strong>100+ employees</strong>
+                    for daily operations and task management, alongside the end-to-end <strong>B2B Booker &amp;
+                    Ticketing</strong> platform powering the company’s flight ticketing network.
+                  </li>
+                </ul>
+              </article>
+
+              <article class="exp-item">
+                <div class="exp-top">
+                  <h3 class="exp-company">Icetea Labs <span class="exp-role-inline">· UI/UX Designer (Full-time)</span></h3>
+                  <span class="exp-period">Jun 2024 – Jun 2025</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>
+                    Scaled <strong>Catia Eduverse</strong> (Telegram Mini-App) across 7 production versions (v1.0 → v2.5)
+                    to <strong>3M+ total users</strong>, <strong>40,000+ MAU</strong>, and <strong>#4 Trending on Telegram</strong>
+                    (Oct 2024) through gamified retention loops and high-craft mobile UI.
+                  </li>
+                  <li>
+                    Designed shipped consumer AI products including <strong>Aicademy</strong> (<strong>21,000+ learners</strong>,
+                    2-minute micro-lessons + Ailo 24/7 AI mentor) and <strong>Digesty</strong> (promptless Vietnamese AI
+                    hub with <strong>1.2M+ users</strong> on Ảnh viện AI Photo Studio).
+                  </li>
+                  <li>
+                    Delivered flagship web platforms for <strong>Playable Studio</strong> (36M+ ecosystem users, 200+
+                    partners) and <strong>NicheTensor</strong> (120K TPS decentralized AI inference &amp; developer APIs).
+                  </li>
+                </ul>
+              </article>
+
+              <article class="exp-item">
+                <div class="exp-top">
+                  <h3 class="exp-company">Vietsoftpro <span class="exp-role-inline">· UI/UX Designer (Full-time)</span></h3>
+                  <span class="exp-period">Mar 2024 – Jun 2024</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>
+                    Designed public-sector digital transformation &amp; cultural heritage platforms (under NDA),
+                    including the <strong>Hanoi City People’s Council Digital Tradition Room</strong>,
+                    <strong>Temple of Literature Night Tour</strong>, <strong>Government Digital Guestbook</strong>, and
+                    the <strong>Cu Chi Tunnels Digital Archiving System</strong>.
+                  </li>
+                </ul>
+              </article>
+
+              <article class="exp-item">
+                <div class="exp-top">
+                  <h3 class="exp-company">Zek Agency <span class="exp-role-inline">· UI/UX Designer (Full-time)</span></h3>
+                  <span class="exp-period">Feb 2022 – Feb 2024</span>
+                </div>
+                <ul class="exp-bullets">
+                  <li>
+                    Delivered responsive web applications, brand websites, and mobile UI across real estate, industrial,
+                    and F&amp;B sectors (<strong>Savills Vietnam, Thaiholdings, Automech, Cozy Tea</strong>) — owning
+                    user flows, wireframes, prototypes, and dev handoff specs.
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- 02 Selected Flagship Case Studies -->
+          <section aria-labelledby="sec-projects">
+            <div class="section-head">
+              <h2 class="section-title" id="sec-projects"><span class="section-num">02</span> Selected Case Studies</h2>
+              <span class="section-note">CLICK TO OPEN LIVE FOLIO</span>
+            </div>
+
+            <div class="projects-grid">
+              <a class="proj-card" href="https://shinn142-max.github.io/anhtuan-portfolio/#project/eztrip" target="_blank" rel="noopener">
+                <div>
+                  <div class="proj-head">
+                    <h3 class="proj-title">
+                      Eztrip (B2ETRIP)
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </h3>
+                    <span class="proj-year">2026</span>
+                  </div>
+                  <p class="proj-desc">7-module enterprise travel SaaS &amp; Apple Liquid Glass redesign with 3D Boarding Pass.</p>
+                </div>
+                <span class="proj-metric">+42% Completion · 12 min Booking</span>
+              </a>
+
+              <a class="proj-card" href="https://shinn142-max.github.io/anhtuan-portfolio/#project/sinopia-relay" target="_blank" rel="noopener">
+                <div>
+                  <div class="proj-head">
+                    <h3 class="proj-title">
+                      Sinopia Relay
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </h3>
+                    <span class="proj-year">2026</span>
+                  </div>
+                  <p class="proj-desc">Self-built 3D virtual AI design studio orchestrating 6 specialist roles via Three.js &amp; Figma MCP.</p>
+                </div>
+                <span class="proj-metric">6 AI Roles · Three.js + Figma MCP</span>
+              </a>
+
+              <a class="proj-card" href="https://shinn142-max.github.io/anhtuan-portfolio/#project/aicademy" target="_blank" rel="noopener">
+                <div>
+                  <div class="proj-head">
+                    <h3 class="proj-title">
+                      Aicademy
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </h3>
+                    <span class="proj-year">2025</span>
+                  </div>
+                  <p class="proj-desc">Bilingual AI learning platform with 2-min node micro-lessons, mini-games &amp; Ailo AI mentor.</p>
+                </div>
+                <span class="proj-metric">21,000+ Learners · 24/7 Contextual AI</span>
+              </a>
+
+              <a class="proj-card" href="https://shinn142-max.github.io/anhtuan-portfolio/#project/digesty" target="_blank" rel="noopener">
+                <div>
+                  <div class="proj-head">
+                    <h3 class="proj-title">
+                      Digesty
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </h3>
+                    <span class="proj-year">2025</span>
+                  </div>
+                  <p class="proj-desc">Vietnamese consumer AI hub (“Phố AI”) featuring zero-prompt AI Photo Studio, Tarot &amp; tools.</p>
+                </div>
+                <span class="proj-metric">1.2M+ Photo Studio Users · 6+ AI Apps</span>
+              </a>
+
+              <a class="proj-card" href="https://shinn142-max.github.io/anhtuan-portfolio/#project/catia-eduverse" target="_blank" rel="noopener">
+                <div>
+                  <div class="proj-head">
+                    <h3 class="proj-title">
+                      Catia Eduverse
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </h3>
+                    <span class="proj-year">2024</span>
+                  </div>
+                  <p class="proj-desc">Viral learn-to-earn Telegram Mini-App evolved across 7 production versions with Arena &amp; Quizzes.</p>
+                </div>
+                <span class="proj-metric">3M+ Users · #4 Trending Telegram</span>
+              </a>
+
+              <a class="proj-card" href="https://shinn142-max.github.io/anhtuan-portfolio/#project/pepe-vandal" target="_blank" rel="noopener">
+                <div>
+                  <div class="proj-head">
+                    <h3 class="proj-title">
+                      Pepe Vandal ($PEDAN)
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </h3>
+                    <span class="proj-year">2025</span>
+                  </div>
+                  <p class="proj-desc">Custom comic-illustrated Web3 landing with diegetic vending-machine presale UI &amp; art direction.</p>
+                </div>
+                <span class="proj-metric">100% Original Visual &amp; Layout Craft</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sidebar Column -->
+        <aside class="cv-side" aria-label="Skills, AI stack and education">
+          <!-- 03 Core Capabilities -->
+          <section aria-labelledby="sec-skills">
+            <div class="section-head">
+              <h2 class="section-title" id="sec-skills"><span class="section-num">03</span> Capabilities</h2>
+            </div>
+            <div class="chip-wrap">
+              <span class="chip">Product Design</span>
+              <span class="chip">UI/UX Architecture</span>
+              <span class="chip">Design Systems</span>
+              <span class="chip">UX Research</span>
+              <span class="chip">Interactive Prototyping</span>
+              <span class="chip">B2E SaaS &amp; Mobile</span>
+              <span class="chip">Art Direction</span>
+            </div>
+          </section>
+
+          <!-- 04 Design Stack -->
+          <section aria-labelledby="sec-tools">
+            <div class="section-head">
+              <h2 class="section-title" id="sec-tools"><span class="section-num">04</span> Design Stack</h2>
+            </div>
+            <div class="chip-wrap">
+              <span class="chip">Figma</span>
+              <span class="chip">Framer</span>
+              <span class="chip">Illustrator</span>
+              <span class="chip">Photoshop</span>
+              <span class="chip">Miro</span>
+              <span class="chip">HTML / CSS</span>
+            </div>
+          </section>
+
+          <!-- 05 AI-Native Workflow -->
+          <section aria-labelledby="sec-ai">
+            <div class="section-head">
+              <h2 class="section-title" id="sec-ai"><span class="section-num">05</span> AI-Native Stack</h2>
+            </div>
+            <div class="ai-box">
+              <div class="ai-item">
+                <span class="ai-name">Antigravity</span>
+                <span class="ai-desc">Agentic UI &amp; Live Prototypes</span>
+              </div>
+              <div class="ai-item">
+                <span class="ai-name">Figma MCP</span>
+                <span class="ai-desc">Design-to-Code Automation</span>
+              </div>
+              <div class="ai-item">
+                <span class="ai-name">Claude &amp; Codex</span>
+                <span class="ai-desc">UX Synthesis &amp; Frontend</span>
+              </div>
+              <div class="ai-item">
+                <span class="ai-name">ChatGPT</span>
+                <span class="ai-desc">Research &amp; 0→1 Validation</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06 Education -->
+          <section aria-labelledby="sec-edu">
+            <div class="section-head">
+              <h2 class="section-title" id="sec-edu"><span class="section-num">06</span> Education</h2>
+            </div>
+            <div class="edu-list">
+              <div>
+                <h3 class="edu-school">Capidemy</h3>
+                <p class="edu-meta">UI/UX &amp; Digital Product Design</p>
+                <span class="edu-period">2021 – 2022</span>
+              </div>
+              <div>
+                <h3 class="edu-school">Danang Univ. of Medical Technology &amp; Pharmacy</h3>
+                <p class="edu-meta">Bachelor Degree (Pharmacy)</p>
+                <span class="edu-period">2015 – 2020</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 07 Languages -->
+          <section aria-labelledby="sec-lang">
+            <div class="section-head">
+              <h2 class="section-title" id="sec-lang"><span class="section-num">07</span> Languages</h2>
+            </div>
+            <div class="lang-list">
+              <div class="lang-row">
+                <span class="lang-name">Vietnamese</span>
+                <span class="lang-level">Native</span>
+              </div>
+              <div class="lang-row">
+                <span class="lang-name">English</span>
+                <span class="lang-level">Working Proficiency</span>
+              </div>
+              <div class="lang-row">
+                <span class="lang-name">German</span>
+                <span class="lang-level">Basic</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 08 Clients -->
+          <section aria-labelledby="sec-clients">
+            <div class="section-head">
+              <h2 class="section-title" id="sec-clients"><span class="section-num">08</span> Collaborated With</h2>
+            </div>
+            <p class="clients-text">
+              Vietcombank · FC Vietnam · Icetea Labs · Hanoi People’s Council · Savills Vietnam · Thaiholdings · Automech
+            </p>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Footer -->
+      <footer class="cv-footer">
+        <span>FOLIO 27 · PHAM ANH TUAN · PRODUCT &amp; UI/UX DESIGNER</span>
+        <a href="https://shinn142-max.github.io/anhtuan-portfolio/" target="_blank" rel="noopener">
+          View Full Interactive Portfolio ↗
+        </a>
+      </footer>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const printBtn = document.getElementById('print-btn');
+
+      const MOON_PATH = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />';
+      const SUN_PATH =
+        '<circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />';
+
+      const setTheme = (next) => {
+        root.setAttribute('data-theme', next);
+        themeLabel.textContent = next === 'dark' ? 'Light Editorial' : 'Obsidian Dark';
+        themeIcon.innerHTML = next === 'dark' ? SUN_PATH : MOON_PATH;
+      };
+
+      if (new URLSearchParams(window.location.search).get('theme') === 'dark') {
+        setTheme('dark');
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+    </script>
+  </body>
+</html>
