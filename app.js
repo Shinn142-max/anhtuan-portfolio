@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS } from './data/projects.js?v=20261221d';
+import { PROFILE, PROJECTS } from './data/projects.js?v=20261221e';
 
 const mainEl = document.getElementById('main-content');
 const headerEl = document.getElementById('site-header');
@@ -797,6 +797,24 @@ function renderHome() {
                     <span>${escapeHtml(s.desc)}</span>
                   </div>
                 </div>
+              `
+                )
+                .join('')}
+            </div>
+
+            <h3 class="resume-heading">CREDENTIALS</h3>
+            <div class="credentials-list">
+              ${PROFILE.credentials
+                .map(
+                  (c) => `
+                <a class="credential-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener" aria-label="Verify credential: ${escapeHtml(c.title)} — ${escapeHtml(c.issuer)}">
+                  <img src="${c.image}" alt="" width="52" height="52" loading="lazy" />
+                  <div class="credential-meta">
+                    <strong>${escapeHtml(c.title)}</strong>
+                    <span>${escapeHtml(c.issuer)}${c.date ? ' · ' + escapeHtml(c.date) : ''}</span>
+                  </div>
+                  ${ICONS.arrowUpRight}
+                </a>
               `
                 )
                 .join('')}

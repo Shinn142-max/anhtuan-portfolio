@@ -69,6 +69,22 @@ export const PROFILE = {
       detail: 'High School Diploma',
     },
   ],
+  credentials: [
+    {
+      title: 'AI Fluency: Framework and foundations',
+      issuer: 'Claude Academy · Anthropic',
+      date: 'Dec 2026',
+      image: './assets/badges/claude-ai-fluency.png',
+      url: 'https://academy.claude.com/verify/ac93a38e9d6fd8b705301ab40fdff648',
+    },
+    {
+      title: 'AI Foundations',
+      issuer: 'OpenAI Academy',
+      date: '',
+      image: './assets/badges/openai-ai-foundations.png',
+      url: 'https://oaiacademy.credential.net/8e74b0fe-3c61-41f1-85ef-afffb382b7c0#acc.UFeohs3H',
+    },
+  ],
   skills: [
     { code: 'Fg', name: 'Figma', group: 'design' },
     { code: 'Fr', name: 'Framer', group: 'design' },
