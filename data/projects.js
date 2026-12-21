@@ -100,7 +100,7 @@ export const PROJECTS = [
     cardSummary:
       'An Apple Liquid Glass & Bento Grid redesign of Vietcombank’s corporate travel platform — featuring a live 3D Apple Wallet Boarding Pass globe, inline policy guardrails, and 7-day flexible fare analytics.',
     tags: ['Liquid Glass UI', 'B2E Product Design', 'Interactive Prototype'],
-    thumbnail: './assets/thumbs/eztrip.jpg',
+    thumbnail: './assets/covers/eztrip.jpg?v=4',
     heroImage: './assets/eztrip-apple-step1.png',
     heroCaption: 'B2ETRIP Apple Liquid Glass Edition — Step 1: Trip Creation Bento Grid & 3D Wallet Boarding Pass',
     hasGlobePlayground: true,
@@ -247,7 +247,7 @@ export const PROJECTS = [
     cardSummary:
       'A viral learn-to-earn Telegram Mini-App scaled across 7 major versions (Ver 1.0 → 2.5) to 3M+ total users, 40,000+ MAU, and #4 Trending on Telegram in Oct 2024.',
     tags: ['Mobile Game UI', 'Growth & Retention', 'Design System'],
-    thumbnail: './assets/thumbs/catia-eduverse.jpg',
+    thumbnail: './assets/covers/catia-eduverse.jpg?v=4',
     heroImage: './assets/catia-v25-home.png',
     heroPhones: [
       { image: './assets/catia-v25-quiz.png', label: 'Quizzes' },
@@ -400,7 +400,7 @@ export const PROJECTS = [
     cardSummary:
       'A live bilingual AI learning platform combining 2-minute node-based micro-lessons, interactive mini-games, daily XP streaks, and Ailo — a 24/7 contextual in-lesson AI mentor.',
     tags: ['Product Design', 'AI Mentor UX', 'Gamification'],
-    thumbnail: './assets/thumbs/aicademy.jpg',
+    thumbnail: './assets/covers/aicademy.jpg?v=4',
     heroImage: './assets/aicademy-live-hero.png',
     heroCaption: 'Aicademy Live Website (aicademy.org) — Enhanced Learning powered by AI with Ailo mentor',
     liveWebsiteUrl: 'https://aicademy.org/',
@@ -497,7 +497,7 @@ export const PROJECTS = [
     cardSummary:
       'A high-contrast dark-mode platform for decentralized AI inference and data generation — translating Bittensor compute, Image & Text APIs, and tiered developer plans into a crisp visual narrative.',
     tags: ['AI Platform UI', 'UX Architecture', 'Visual Direction'],
-    thumbnail: './assets/thumbs/nichetensor.jpg',
+    thumbnail: './assets/covers/nichetensor.jpg?v=4',
     heroImage: './assets/nichetensor-ecosystem.png',
     heroCaption: 'NicheTensor — Dark-mode decentralized AI inference platform, API catalog & developer pricing architecture',
     role: 'UI/UX Designer',
@@ -613,7 +613,7 @@ export const PROJECTS = [
     cardSummary:
       'A vibrant cross-device studio hub for Icetea Labs’ Telegram mini-app ecosystem (36M+ users) — uniting Catia Eduverse, SEED, Ton Kombat, Conla, and BotGecko under the “Build · Play · Learn” vision.',
     tags: ['Studio Web UI', 'World-Building', 'Responsive Design'],
-    thumbnail: './assets/thumbs/playable-studio.jpg',
+    thumbnail: './assets/covers/playable-studio.jpg?v=4',
     heroImage: './assets/playable-showcase.png',
     heroCaption: 'Playable Studio — Full-bleed illustrated cross-device showcase uniting Mobile & Desktop mini-app hubs',
     role: 'UI/UX Designer',
@@ -734,7 +734,7 @@ export const PROJECTS = [
     cardSummary:
       'A live Vietnamese-first hub of no-install AI mini-apps (“Phố AI của người Việt”) spanning mystical Digesty Tarot, Promptless AI Photo Studio (1.2M users), Trạm Viết, and Từ điển Gen Z.',
     tags: ['Product Design', 'Tarot Ritual UX', 'Consumer AI'],
-    thumbnail: './assets/thumbs/digesty.jpg',
+    thumbnail: './assets/covers/digesty.jpg?v=4',
     heroImage: './assets/digesty-live-hero.png',
     heroCaption: 'Digesty Live Website (digesty.vn) — Unified AI prompt bar & curated Vietnamese AI mini-apps',
     liveWebsiteUrl: 'https://digesty.vn/',
@@ -831,7 +831,7 @@ export const PROJECTS = [
     cardSummary:
       'A self-built local 3D virtual design studio powered by Three.js, Codex, Gemini, Claude, and Figma MCP — orchestrating 6 specialist AI design roles on an interactive rooftop above the clouds.',
     tags: ['AI Agent UX', 'Three.js 3D', 'Figma MCP'],
-    thumbnail: './assets/thumbs/sinopia-relay.jpg',
+    thumbnail: './assets/covers/sinopia-relay.jpg?v=4',
     heroImage: './assets/sinopia-mac-app.png',
     heroCaption: 'Sinopia Relay (macOS App) — Native desktop 3D isometric rooftop AI Design Studio with 6 specialist desks, Boss Shin, and Figma MCP',
     role: 'Creator, Product Designer & Creative Technologist',
@@ -926,7 +926,7 @@ export const PROJECTS = [
     cardSummary:
       'A rebellious comic-illustrated Web3 landing experience showcasing custom character artwork, a cracked vending-machine presale widget, and bold visual composition.',
     tags: ['Illustration', 'Art Direction', 'Visual Layout'],
-    thumbnail: './assets/thumbs/pepe-vandal.jpg',
+    thumbnail: './assets/covers/pepe-vandal.jpg?v=4',
     heroImage: './assets/pepe-hero.png',
     heroCaption: 'Pepe Vandal — Hero scene with custom comic illustration & cracked vending-machine presale UI',
     liveWebsiteUrl: 'https://www.figma.com/proto/rAiT5LuXqE7Rl1SpBWK285/Untitled?node-id=359-8903&viewport=-262%2C-82%2C0.04&t=Y52WN9tMB60sLHwq-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=36%3A123&page-id=0%3A1',

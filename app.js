@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS } from './data/projects.js?v=20261218r';
+import { PROFILE, PROJECTS } from './data/projects.js?v=20261221d';
 
 const mainEl = document.getElementById('main-content');
 const headerEl = document.getElementById('site-header');
@@ -172,7 +172,7 @@ function initRotaryDeck() {
       const z = (cos - 1) * (radius * 0.58);
       const y = (1 - cos) * 14;
       const scale = 0.76 + ((cos + 1) / 2) * 0.28;
-      const opacity = 0.24 + Math.pow((cos + 1) / 2, 1.4) * 0.76;
+      const opacity = 0.5 + Math.pow((cos + 1) / 2, 1.4) * 0.5;
       const zIndex = Math.round((cos + 1) * 50);
 
       card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${(-sin * 26).toFixed(1)}deg) scale(${scale.toFixed(3)})`;
@@ -622,7 +622,7 @@ function renderHome() {
         </a>
         <div class="cover-badge">
           <span class="cover-badge-dot"></span>
-          <span>AVAILABLE FOR PRODUCT DESIGN</span>
+          <span>AVAILABLE FOR WORK</span>
         </div>
       </div>
 

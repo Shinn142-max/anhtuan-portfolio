@@ -200,10 +200,10 @@ button {
   justify-content: space-between;
   padding: 10px 20px;
   border-radius: 999px;
-  background: rgba(17, 17, 21, 0.82);
+  background: rgba(17, 17, 21, 0.95);
   color: var(--ivory);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--hairline-strong);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
   pointer-events: auto;
@@ -365,6 +365,7 @@ button {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--silver);
+  white-space: nowrap;
 }
 
 .cover-badge-dot {
@@ -406,7 +407,7 @@ button {
 .folio-word {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(4.6rem, 11.8vw, 9.8rem);
+  font-size: clamp(3.2rem, 11.8vw, 9.8rem);
   line-height: 0.94;
   letter-spacing: -0.04em;
   display: inline-flex;
@@ -3282,3 +3283,10 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Brand-led covers carry their own typography. */
+.rotary-card .rotary-card-overlay { display: none; }
+
+/* Match the project card header to the cover palette. */
+.poster-card-top { background: linear-gradient(30deg, color-mix(in srgb, var(--card-accent) 30%, #11131a), color-mix(in srgb, var(--card-accent) 55%, #11131a)); color: #fff; }
+.poster-sector { color: var(--card-accent); }
