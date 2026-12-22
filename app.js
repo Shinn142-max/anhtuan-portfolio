@@ -658,7 +658,7 @@ function renderHome() {
       <button type="button" class="cover-scroll-cue" id="cover-scroll-btn" aria-label="Scroll down to About and Selected Works">
         <span>s c r o</span>
         <span class="cover-seal-inline" aria-hidden="true">
-          <svg viewBox="0 0 120 120" width="54" height="54">
+          <svg class="cover-seal-ring" viewBox="0 0 120 120" width="54" height="54">
             <defs>
               <path id="coverSealPath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
             </defs>
@@ -667,10 +667,8 @@ function renderHome() {
                 ANH TUAN PHAM · UI/UX DESIGNER · FOLIO 27 ·
               </textPath>
             </text>
-            <circle cx="60" cy="60" r="24" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <circle cx="60" cy="60" r="17" fill="none" stroke="#00E5B8" stroke-width="1.2" stroke-dasharray="6 4" />
-            <path d="M60 51V69M54 63L60 69L66 63" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
           </svg>
+          <img class="cover-seal-clover" src="./assets/logo/clover-full-v2.svg" alt="" width="30" height="30" />
         </span>
         <span>l i n g</span>
       </button>
@@ -951,7 +949,7 @@ function initHeroParticles() {
   });
 }
 
-// ==================== PHATION-STYLE ASCII-GRID PEACEMINUSONE DAISY CURSOR ====================
+// ==================== PHATION-STYLE ASCII-GRID CLOVER CHARACTER CURSOR ====================
 function initCustomCursor() {
   if (prefersReducedMotion || !window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
   const canvas = document.getElementById('cursor-binary-trail');
@@ -975,8 +973,8 @@ function initCustomCursor() {
   window.addEventListener('resize', resize, { passive: true });
 
   // Pre-render crisp FLAT monospaced ASCII sprites (Phation 1:1 style — ZERO neon blur, pure razor-sharp typography!)
-  const COLORS = ['#F5F5F0', '#A8A8B3', '#FF9F7A', '#FF5A36', '#00E5B8', '#74FFE3'];
-  const CHARS = ['0', '1', ':', '.', '+'];
+  const COLORS = ['#F5F5F0', '#00E5B8', '#74FFE3'];
+  const CHARS = ['0', '1'];
   const SW = 16;
   const SH = 20;
   const SPRITES = {};
@@ -995,73 +993,60 @@ function initCustomCursor() {
     }
   }
 
-  // Verified PEACEMINUSONE missing-petal daisy (peaceminusone-v3):
-  // Large round Coral center disc + 10 plump ROUNDED-TIP paddle petals + crisp missing-petal wedge at 8 o'clock!
-  const DAISY_TEMPLATE = (() => {
-    const cells = [];
-    const cellX = 5.0; // CSS px horizontal pitch
-    const cellY = 7.0; // CSS px vertical pitch
-    const totalSlots = 11;
-    const missingSlot = 7; // ~7:30-8:00 o'clock missing petal wedge!
-
-    function daisyCoverage(x, y) {
-      const r = Math.hypot(x, y);
-      if (r <= 20.5) {
-        return { cov: Math.max(0, Math.min(1, (21.5 - r) / 2.6)), isCenter: true };
-      }
-      if (r > 70) return { cov: 0, isCenter: false };
-      let best = 0;
-      for (let k = 0; k < totalSlots; k++) {
-        if (k === missingSlot) continue;
-        // Canvas Y-down: start at 12 o'clock (-pi/2) going clockwise so slot 7 sits cleanly at 7:30-8:00 o'clock
-        const ang = -Math.PI / 2 + (k * Math.PI * 2) / totalSlots - 0.1;
-        const ca = Math.cos(ang);
-        const sa = Math.sin(ang);
-        const u = x * ca + y * sa;
-        const v = -x * sa + y * ca;
-        const tipCenterU = 53 + 2.0 * Math.sin(k * 2.1);
-        const tipR = 8.4; // plump rounded semicircle cap (authentic daisy paddle, NOT pointy star!)
-        if (u < 17.5) continue;
-        let distToEdge;
-        if (u >= tipCenterU) {
-          distToEdge = tipR - Math.hypot(u - tipCenterU, v);
-        } else {
-          const t = Math.max(0, Math.min(1, (u - 18.5) / (tipCenterU - 18.5)));
-          const hw = 3.3 + (tipR - 3.3) * Math.pow(t, 0.55);
-          distToEdge = hw - Math.abs(v);
-        }
-        const cov = Math.max(0, Math.min(1, (distToEdge + 1.3) / 3.1));
-        if (cov > best) best = cov;
-      }
-      return { cov: best, isCenter: false };
+  // Sample the four-leaf mark into a grid of character positions.
+  // Geometry follows the personal Clover SVG in assets/logo.
+  const CLOVER_TEMPLATE = (() => {
+    const mask = document.createElement('canvas');
+    mask.width = mask.height = 240;
+    const m = mask.getContext('2d', { willReadFrequently: true });
+    const heart = new Path2D('M0,0 C-3,-10 -28,-24 -30,-44 C-31,-62 -7,-68 0,-52 C7,-68 31,-62 30,-44 C28,-24 3,-10 0,0Z');
+    m.translate(120, 128);
+    m.scale(1.5, 1.5);
+    m.lineJoin = 'round';
+    m.lineCap = 'round';
+    for (const angle of [135, 225, 315]) {
+      m.save();
+      m.rotate(angle * Math.PI / 180);
+      m.translate(0, -4);
+      m.fillStyle = m.strokeStyle = '#F5F5F0';
+      m.lineWidth = 2;
+      m.fill(heart);
+      m.stroke(heart);
+      m.restore();
     }
-
+    m.save();
+    m.rotate(Math.PI / 4);
+    m.translate(0, -4);
+    m.strokeStyle = '#00E5B8';
+    m.lineWidth = 2.2;
+    m.stroke(heart);
+    m.restore();
+    const pixels = m.getImageData(0, 0, 240, 240).data;
+    const cells = [];
+    const scale = 0.56;
     for (let gy = -10; gy <= 10; gy++) {
       for (let gx = -14; gx <= 14; gx++) {
-        const lx = gx * cellX;
-        const ly = gy * cellY;
-        const { cov, isCenter } = daisyCoverage(lx, ly);
-        if (cov < 0.25) continue;
-
-        const tier = cov < 0.5 ? 0 : cov < 0.74 ? 1 : 2; // 0='.', 1=':', 2='0'/'1'
-        let color;
-        let maxLife;
-        if (isCenter) {
-          color = (gx + gy * 2) % 3 === 0 ? '#FF5A36' : '#FF9F7A';
-          maxLife = 0.76 + cov * 0.24;
-        } else {
-          // Signature Obsidian Gallery 2-tone Mint & Ivory petals with Coral center
-          color = cov > 0.76 ? ((gx + gy) % 3 === 0 ? '#F5F5F0' : '#00E5B8') : '#74FFE3';
-          maxLife = 0.48 + cov * 0.48;
+        const lx = gx * 5;
+        const ly = gy * 7;
+        const x = Math.round(120 + lx / scale);
+        const y = Math.round(128 + ly / scale);
+        if (x < 2 || x > 237 || y < 2 || y > 237) continue;
+        let alpha = 0, green = 0;
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            const n = ((y + dy) * 240 + x + dx) * 4;
+            alpha += pixels[n + 3] / 255;
+            green += (pixels[n + 1] - pixels[n]) / 255 * pixels[n + 3] / 255;
+          }
         }
-
+        const cov = alpha / 25;
+        if (cov < 0.22) continue;
+        const tier = cov < 0.45 ? 0 : cov < 0.72 ? 1 : 2;
         cells.push({
-          lx,
-          ly,
-          tier,
-          color,
-          maxLife,
-          distNorm: Math.min(1, Math.hypot(lx, ly) / 62),
+          lx, ly, tier,
+          color: green / Math.max(alpha, 1) > 0.18 ? '#00E5B8' : '#F5F5F0',
+          maxLife: 0.58 + cov * 0.4,
+          distNorm: Math.min(1, Math.hypot(lx, ly) / 58),
           windRank: lx < -14 ? 0 : lx < 16 ? 1 : 2,
         });
       }
@@ -1069,24 +1054,24 @@ function initCustomCursor() {
     return cells;
   })();
 
-  // Exact 1:1 Phation Path-History Comet Tail -> PEACEMINUSONE Daisy Architecture:
+  // Exact 1:1 Phation Path-History Comet Tail -> Clover Architecture:
   // - Records a smooth 48-point cursor path history ring buffer so the comet tail bends along the EXACT curve you just drew (200-300px long!).
-  // - When you stop: the tail collapses into a bright cluster at the cursor tip, then blooms cleanly into the ASCII PEACEMINUSONE Daisy just above the pointer.
+  // - When you stop: the tail collapses into a bright cluster at the cursor tip, then blooms cleanly into the ASCII Clover just above the pointer.
   const PATH_LEN = 46;
   const pathX = new Float32Array(PATH_LEN);
   const pathY = new Float32Array(PATH_LEN);
 
-  const flock = DAISY_TEMPLATE.map((cell, idx) => {
+  const flock = CLOVER_TEMPLATE.map((cell, idx) => {
     // Linear + curved distribution along the full 46-point trail so the wake stretches long & wide (not clumped at cursor!)
     const u = ((idx * 0.6180339887) % 1);
     const trailT = Math.pow(u, 1.25);
     const pathSlot = Math.min(PATH_LEN - 1, Math.floor(trailT * (PATH_LEN - 1)));
-    const baseCh = cell.tier === 0 ? '.' : cell.tier === 1 ? ':' : Math.random() > 0.5 ? '1' : '0';
+    const baseCh = Math.random() < 0.5 ? '0' : '1';
     // Organic irregular dispersion fan: tightish near cursor head (~14px), billowing wide & irregular (~55-82px) down the wake!
     const spreadAng = Math.random() * Math.PI * 2;
     const spreadMag = (10 + trailT * 68) * (0.45 + Math.random() * 0.75);
-    // Signature Mint + Coral comet colors while moving
-    const cometColors = ['#00E5B8', '#00E5B8', '#74FFE3', '#FF5A36', '#FF5A36', '#FF9F7A', '#F5F5F0'];
+    // Mint and ivory comet colors while moving
+    const cometColors = ['#00E5B8', '#00E5B8', '#74FFE3', '#F5F5F0', '#F5F5F0'];
     const cometColor = cometColors[idx % cometColors.length];
     return {
       x: -200,
@@ -1121,7 +1106,7 @@ function initCustomCursor() {
   let prevMouseX = -999;
   let prevMouseY = -999;
   let pointerSpeed = 0;
-  let cometFactor = 1; // 1 = pure curved comet tail along path history, 0 = bloomed PEACEMINUSONE Daisy
+  let cometFactor = 1; // 1 = pure curved comet tail along path history, 0 = bloomed Clover
   let lastMoveTime = 0;
   let active = false;
   let fadeState = 'idle'; // idle | active | dissolving
@@ -1193,7 +1178,7 @@ function initCustomCursor() {
       }
     }
 
-    // Pure comet tail while moving -> collapses at cursor -> blooms into PEACEMINUSONE Daisy ~180ms after stopping
+    // Pure comet tail while moving -> collapses at cursor -> blooms into Clover ~180ms after stopping
     const targetComet = idleMs < 180 || pointerSpeed > 55 ? 1 : 0;
     const blendRate = targetComet > cometFactor ? 18 : 6.8;
     cometFactor += (targetComet - cometFactor) * (1 - Math.exp(-blendRate * dt));
@@ -1230,8 +1215,7 @@ function initCustomCursor() {
           p.x += p.windDx * dt * (0.28 + easeIn * 1.45);
           p.y += p.windDy * dt * (0.28 + easeIn * 1.45) + Math.sin(tSec * 1.15 + p.phase) * 18 * dt;
           p.alpha = p.maxLife * Math.pow(1 - wu, 1.35);
-          if (wu > 0.68) p.ch = '.';
-          else if (wu > 0.38 && p.tier === 2) p.ch = ':';
+          // The binary digits fade with their opacity as they drift away.
         } else {
           p.alpha = p.maxLife;
         }
@@ -1260,17 +1244,9 @@ function initCustomCursor() {
         const targetAlpha = active ? blendedAlpha : 0;
         p.alpha += (targetAlpha - p.alpha) * (1 - Math.exp(-14 * dt));
 
-        // Character scramble: comet tail degrades 0/1 -> : -> . down the curved wake; daisy shimmers cleanly
+        // Keep every particle binary, including the fading tail.
         if (now >= p.nextFlip) {
-          if (cometFactor > 0.45) {
-            p.ch = p.trailT > 0.68 ? '.' : p.trailT > 0.38 ? ':' : Math.random() > 0.5 ? '1' : '0';
-          } else if (p.tier === 2) {
-            p.ch = Math.random() > 0.14 ? (p.ch === '0' ? '1' : '0') : ':';
-          } else if (p.tier === 1) {
-            p.ch = Math.random() > 0.35 ? ':' : '.';
-          } else {
-            p.ch = '.';
-          }
+          p.ch = Math.random() < 0.5 ? '0' : '1';
           p.nextFlip = now + (cometFactor > 0.45 ? 60 : 200) + Math.random() * 260;
         }
       }
@@ -1278,7 +1254,7 @@ function initCustomCursor() {
       if (p.alpha <= 0.015) continue;
       anyVisible = true;
       ctx.globalAlpha = Math.min(1, p.alpha);
-      // Signature Mint + Coral billowing comet tail while moving; Mint petals + Coral center when Daisy blooms!
+      // Mint and ivory in both the moving trail and the Clover.
       const drawCol = cometFactor > 0.5 ? p.cometColor : p.color;
       ctx.drawImage(SPRITES[`${drawCol}_${p.ch}`], p.x - halfW, p.y - halfH, drawW, drawH);
       markDirty(p.x, p.y, halfH);

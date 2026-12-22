@@ -583,8 +583,20 @@ button {
   color: var(--ivory);
 }
 
-.cover-seal-inline svg {
+.cover-seal-inline {
+  position: relative;
+}
+
+.cover-seal-inline .cover-seal-ring {
   animation: slowSpin 16s linear infinite;
+}
+
+.cover-seal-clover {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 @keyframes slowSpin {
@@ -3300,3 +3312,6 @@ button {
 .credential-meta strong { font-size: 0.875rem; font-weight: 700; line-height: 1.3; }
 .credential-meta span { font-size: 0.75rem; color: var(--silver); line-height: 1.35; }
 .credential-card > svg { flex-shrink: 0; color: var(--silver); }
+
+/* Keep the personal mark upright while the scroll ring turns. */
+.scroll-seal-clover { position: absolute; width: 34px; height: 34px; object-fit: contain; pointer-events: none; }
