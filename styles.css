@@ -647,9 +647,9 @@ button {
 
 .seal-ring-text {
   font-family: var(--font-heading);
-  font-size: 9.2px;
+  font-size: 8.1px;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.165em;
   fill: currentColor;
   text-transform: uppercase;
 }
@@ -3315,3 +3315,79 @@ button {
 
 /* Keep the personal mark upright while the scroll ring turns. */
 .scroll-seal-clover { position: absolute; width: 34px; height: 34px; object-fit: contain; pointer-events: none; }
+
+/* The Clover replaces the first O in FOLIO. */
+.folio-clover { display: inline-block; width: 1.04em; height: 0.71em; vertical-align: -0.025em; margin: 0 -0.004em 0 0.034em; object-fit: fill; }
+
+/* Portfolio navigation and project summaries */
+.small-label { display:none }
+.folio-actions,.case-facts { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+.folio-actions { justify-content:center; margin:12px 0 4px; z-index:3 }
+.folio-actions a { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:46px; padding:0 21px; font-size:15px; font-weight:600; border:1px solid #ffffff45; border-radius:99px; color:var(--ivory); transition:background .2s,color .2s }
+.folio-actions a:first-child { background:var(--mint); color:#081512; border-color:transparent }
+.folio-actions a:hover { background:var(--ivory); color:var(--bg-obsidian) }
+.folio-actions span {font-size:19px}
+.rotary-wrap {height:clamp(232px,30vh,280px); margin:12px auto 0}
+.rotary-hint {color:var(--silver);letter-spacing:.09em}
+.rotary-card:focus-visible {outline:3px solid var(--mint);outline-offset:4px}
+.poster-card-top {background:linear-gradient(115deg,color-mix(in srgb,var(--card-accent) 17%,#111119),#15151c)}
+.poster-card[href$="/eztrip"] {--card-accent:#3763ff !important}
+.poster-sector {opacity:1;color:color-mix(in srgb,var(--card-accent) 45%,white);font-size:12px}
+.poster-tag,.poster-year {font-size:12px}
+.case-facts {margin:0 0 28px;font-size:15px;color:var(--silver);gap:6px 18px}
+.case-facts span:first-child {color:var(--mint);font-weight:600}
+.case-hero .case-lead {margin-bottom:16px;max-width:62ch}
+.case-hero .meta-grid {grid-template-columns:1fr 1.5fr}
+.project-context {margin-top:28px;border-block:1px solid var(--hairline);color:var(--silver);line-height:1.65}
+.project-context summary {cursor:pointer;padding:15px 0;color:var(--ivory)}
+.project-context p {margin:0 0 20px}
+@media(max-width:760px){
+  .wide-label,.site-nav [data-nav="home"],.site-nav [data-nav="about"] {display:none}
+  .small-label {display:inline}
+  .site-header {padding:10px 12px}
+  .header-inner {padding:5px 7px 5px 13px}
+  .brand-link {white-space:nowrap;gap:6px;font-size:14px;min-height:44px}
+  .brand-link svg {width:25px}
+  .site-nav {gap:2px}
+  .site-nav .nav-link[data-nav="work"],.site-nav .nav-link[data-nav="contact"] {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;white-space:nowrap}
+  .cover-section {padding:20px 16px}
+  .folio-actions {gap:8px}
+  .folio-actions a {font-size:14px;gap:7px;padding:0 15px}
+  .rotary-wrap {height:200px;margin-top:18px}
+  .works-stage-head {margin-bottom:30px}
+  .works-stage-wrap {padding-top:86px}
+  .case-hero {padding-top:26px}
+  .case-hero .case-title {font-size:clamp(29px,8vw,42px);text-wrap:balance}
+  .case-hero .case-lead {font-size:17px;line-height:1.5}
+  .case-hero .meta-grid {grid-template-columns:1fr}
+  .case-facts {font-size:14px}
+  .case-breadcrumb {text-align:right}
+  .back-btn {flex-shrink:0}
+  .scroll-seal {width:46px;height:46px;right:6px;bottom:10px}
+  .scroll-seal-svg {width:44px;height:44px}
+  .scroll-seal-clover {width:22px;height:22px}
+  .poster-card-foot {padding-right:40px}
+  .poster-title {font-size:clamp(20px,6vw,27px);overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+  .brand-name {display:none}
+  .folio-actions a {padding:0 10px;font-size:13px;gap:4px}
+}
+
+.compact-menu { display:none }
+@media(max-width:760px){
+  .site-nav .nav-link[data-nav="cv"] {display:none}
+  .compact-menu {display:block;position:relative}
+  .compact-menu summary {list-style:none;display:grid;place-items:center;cursor:pointer;width:44px;height:44px;border-radius:50%}
+  .compact-menu summary::-webkit-details-marker {display:none}
+  .compact-menu[open] summary {color:var(--mint);background:#ffffff0f}
+  .compact-menu div {position:absolute;top:53px;right:0;min-width:170px;padding:6px;background:#17171c;border:1px solid var(--hairline-strong);border-radius:18px;box-shadow:0 14px 36px #0007}
+  .compact-menu a {display:flex;align-items:center;padding:0 14px;min-height:46px;font-size:15px;color:var(--ivory)}
+  .compact-menu a:hover {color:var(--mint)}
+  .site-header:has(.compact-menu[open]) {z-index:1001}
+  .site-nav .nav-link[data-nav="work"],.site-nav .nav-link[data-nav="contact"] {padding-inline:8px}
+  .brand-link {font-size:13px}
+  .case-hero .case-title {text-wrap:pretty}
+}
+@media(max-width:390px){.folio-actions a {padding-inline:11px}}
+@media(max-width:350px){.folio-actions a {font-size:12px;padding-inline:8px}}

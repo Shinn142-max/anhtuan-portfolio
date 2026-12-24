@@ -2,6 +2,19 @@ import { PROFILE, PROJECTS } from './data/projects.js?v=20261221e';
 
 const mainEl = document.getElementById('main-content');
 const headerEl = document.getElementById('site-header');
+const compactMenu = document.querySelector('.compact-menu');
+document.addEventListener('click', e => {
+  if (compactMenu.open && (!compactMenu.contains(e.target) || e.target.closest('a'))) compactMenu.open = false;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && compactMenu.open) {
+    compactMenu.open = false;
+    compactMenu.querySelector('summary').focus();
+  }
+});
+compactMenu.addEventListener('focusout', e => {
+  if (e.relatedTarget && !compactMenu.contains(e.relatedTarget)) compactMenu.open = false;
+});
 const preloaderEl = document.getElementById('preloader');
 const preloaderFill = document.getElementById('preloader-fill');
 const preloaderPct = document.getElementById('preloader-pct');
@@ -15,6 +28,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 let toastTimeout = null;
 let scrollTicking = false;
 let rotaryRafId = null;
+let deckEvents;
 let auraRafId = null;
 let particlesRafId = null;
 let globeRafId = null;
@@ -80,6 +94,7 @@ function showToast(message) {
 }
 
 function cleanupAnimations() {
+  deckEvents?.abort();
   if (rotaryRafId) {
     cancelAnimationFrame(rotaryRafId);
     rotaryRafId = null;
@@ -135,6 +150,7 @@ function runPreloader() {
 
 // ==================== 3D ROTARY DECK (PHATION-INSPIRED) ====================
 function initRotaryDeck() {
+  deckEvents = new AbortController();
   const wrap = document.getElementById('rotary-wrap');
   const stage = document.getElementById('rotary-stage');
   if (!wrap || !stage) return;
@@ -142,8 +158,9 @@ function initRotaryDeck() {
   const cards = Array.from(stage.querySelectorAll('.rotary-card'));
   const count = cards.length;
   const lastZ = new Array(count).fill(-1);
-  let radius = Math.max(250, Math.min(wrap.clientWidth * 0.36, 430));
-  let angleDeg = -18;
+  let radius = Math.max(250, Math.min(wrap.clientWidth * 0.395, 465));
+  let angleDeg = 0;
+  const startAt = performance.now() + 5600;
   let velocity = 0;
   let isDragging = false;
   let isHovered = false;
@@ -154,9 +171,10 @@ function initRotaryDeck() {
   let lastTime = performance.now();
 
   function updateRadius() {
-    radius = Math.max(250, Math.min(wrap.clientWidth * 0.36, 430));
+    radius = Math.max(250, Math.min(wrap.clientWidth * 0.395, 465));
+    layoutCards();
   }
-  window.addEventListener('resize', updateRadius, { passive: true });
+  window.addEventListener('resize', updateRadius, { passive: true, signal: deckEvents.signal });
 
   function layoutCards() {
     const stepDeg = 360 / count;
@@ -196,8 +214,8 @@ function initRotaryDeck() {
           angleDeg += velocity * dt * 60;
           velocity *= 0.94;
           moved = true;
-        } else if (!isHovered && !isFocused && !prefersReducedMotion) {
-          angleDeg += 20 * dt; // Silky 20 deg/sec gallery auto-rotation
+        } else if (!isHovered && !isFocused && !prefersReducedMotion && now > startAt) {
+          angleDeg += 9 * dt;
           moved = true;
         }
       } else {
@@ -214,7 +232,7 @@ function initRotaryDeck() {
     lastX = e.clientX;
     totalDragDist = 0;
     velocity = 0;
-    wrap.setPointerCapture(e.pointerId);
+    (e.target.closest('.rotary-card') || wrap).setPointerCapture(e.pointerId);
   });
 
   wrap.addEventListener('pointermove', (e) => {
@@ -223,7 +241,8 @@ function initRotaryDeck() {
     lastX = e.clientX;
     totalDragDist += Math.abs(dx);
     angleDeg += dx * 0.26;
-    velocity = dx * 0.24;
+    velocity = prefersReducedMotion ? 0 : dx * 0.24;
+    if (prefersReducedMotion) layoutCards();
   });
 
   const endDrag = () => {
@@ -238,26 +257,28 @@ function initRotaryDeck() {
   wrap.addEventListener('mouseleave', () => {
     isHovered = false;
   });
-  wrap.addEventListener('focusin', () => {
+  wrap.addEventListener('focusin', (e) => {
+    if (e.target.matches(':focus-visible') && cards.includes(e.target)) {
+      velocity = 0;
+      angleDeg = -cards.indexOf(e.target) * 360 / count;
+      layoutCards();
+    }
     isFocused = true;
   });
   wrap.addEventListener('focusout', () => {
     isFocused = false;
   });
   wrap.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      velocity = -4.2;
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      velocity = 4.2;
-    }
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const next = (cards.indexOf(e.target) + (e.key === 'ArrowRight' ? 1 : -1) + count) % count;
+    cards[next].focus({ preventScroll: true });
   });
 
   // Distinguish click from drag on rotary cards
   cards.forEach((card) => {
     card.addEventListener('click', (e) => {
-      if (totalDragDist > 8) {
+      if (e.detail && totalDragDist > 8) {
         e.preventDefault();
       }
     });
@@ -326,6 +347,8 @@ function updateScrollEffects() {
   if (headerEl) {
     const hideHeader = !isCasePage && y < Math.min(window.innerHeight * 0.72, 540);
     headerEl.classList.toggle('is-hidden-at-top', hideHeader);
+    headerEl.inert = hideHeader;
+    if (hideHeader) compactMenu.open = false;
   }
 
   if (!isCasePage) {
@@ -336,9 +359,9 @@ function updateScrollEffects() {
     const aboutEl = document.getElementById('about');
     const triggerY = y + window.innerHeight * 0.35;
 
-    if (contactEl && triggerY >= contactEl.offsetTop) {
+    if (contactEl && (triggerY >= contactEl.offsetTop || y + innerHeight >= document.documentElement.scrollHeight - 2)) {
       updateActiveNav('contact');
-    } else if (workEl && triggerY >= workEl.offsetTop) {
+    } else if (workEl && triggerY >= workEl.offsetTop && (!aboutEl || triggerY < aboutEl.offsetTop)) {
       updateActiveNav('work');
     } else if (aboutEl && triggerY >= aboutEl.offsetTop) {
       updateActiveNav('about');
@@ -576,7 +599,7 @@ function renderPosterCard(slug) {
             <div class="poster-tags">
               ${p.tags.map((t) => `<span class="poster-tag">${escapeHtml(t)}</span>`).join('')}
             </div>
-            <span class="poster-open-cta">Open ${ICONS.arrowUpRight}</span>
+            <span class="poster-open-cta">View case study ${ICONS.arrowUpRight}</span>
           </div>
         </div>
       </a>
@@ -630,12 +653,16 @@ function renderHome() {
         <div class="folio-lockup">
           <p class="folio-name-kicker">ANH TUAN PHAM</p>
           <h1 class="folio-word" aria-label="FOLIO 27 — Anh Tuan Pham, Product & UI/UX Designer">
-            <span class="folio-fol">FOL</span><span class="folio-io">IO</span>
+            <span class="folio-fol">F<img class="folio-clover" src="./assets/logo/clover-folio-threaded.svg?v=1" alt="" aria-hidden="true" />L</span><span class="folio-io">IO</span>
             <span class="folio-stack-year" aria-hidden="true"><span>2</span><span>7</span></span>
           </h1>
           <p class="folio-tagline">Product &amp; UI/UX Designer crafting scalable B2E systems, AI platforms &amp; Web3 experiences.</p>
         </div>
 
+        <div class="folio-actions">
+          <a href="#work">View selected works <span aria-hidden="true">↘</span></a>
+          <a href="./CV_Pham_Anh_Tuan_Product_Designer.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+        </div>
         <!-- 3D Cylindrical Rotary Deck (Drag to Spin · Click to Open Case Study) -->
         <div class="rotary-wrap" id="rotary-wrap" aria-label="Interactive 3D project showcase — drag sideways to spin or click a project">
           <div class="rotary-stage" id="rotary-stage">
@@ -652,10 +679,10 @@ function renderHome() {
             ).join('')}
           </div>
         </div>
-        <p class="rotary-hint">Drag deck to spin · Click any card to inspect</p>
+        <p class="rotary-hint"><span class="wide-label">Drag to explore</span><span class="small-label">Swipe to explore</span></p>
       </div>
 
-      <button type="button" class="cover-scroll-cue" id="cover-scroll-btn" aria-label="Scroll down to About and Selected Works">
+      <button type="button" class="cover-scroll-cue" id="cover-scroll-btn" aria-label="Scroll to Selected Works">
         <span>s c r o</span>
         <span class="cover-seal-inline" aria-hidden="true">
           <svg class="cover-seal-ring" viewBox="0 0 120 120" width="54" height="54">
@@ -686,6 +713,47 @@ function renderHome() {
       </ul>
     </div>
 
+    <!-- 1. SELECTED WORKS GALLERY (SPOTLIGHT BORDER + 3D TILT + STAGGERED THREADS) -->
+    <section class="works-stage-wrap" id="work" aria-labelledby="works-heading">
+      <div class="container">
+        <div class="works-stage-head">
+          <p class="works-kicker">01 · SELECTED</p>
+          <h2 class="works-title" id="works-heading">WORKS</h2>
+          <p class="works-hint">Eight projects across enterprise software, AI and Web3.</p>
+        </div>
+
+        <div class="works-stagger-grid">
+          <div class="works-column">
+            <div class="thread-stem is-top" aria-hidden="true"></div>
+            ${renderPosterCard(col1[0])}
+            <div class="thread-bridge" aria-hidden="true"></div>
+            ${renderPosterCard(col1[1])}
+            <div class="thread-bridge" aria-hidden="true"></div>
+            ${renderPosterCard(col1[2])}
+            <div class="thread-stem is-bottom" aria-hidden="true"></div>
+          </div>
+
+          <div class="works-column is-staggered">
+            <div class="thread-stem is-top" aria-hidden="true"></div>
+            ${renderPosterCard(col2[0])}
+            <div class="thread-bridge" aria-hidden="true"></div>
+            ${renderPosterCard(col2[1])}
+            <div class="thread-stem is-bottom" aria-hidden="true"></div>
+          </div>
+
+          <div class="works-column">
+            <div class="thread-stem is-top" aria-hidden="true"></div>
+            ${renderPosterCard(col3[0])}
+            <div class="thread-bridge" aria-hidden="true"></div>
+            ${renderPosterCard(col3[1])}
+            <div class="thread-bridge" aria-hidden="true"></div>
+            ${renderPosterCard(col3[2])}
+            <div class="thread-stem is-bottom" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. EDITORIAL ABOUT + SCROLL TEXT REVEAL + SPATIAL METRICS -->
     <section class="editorial-about" id="about" aria-labelledby="about-heading">
       <div class="container">
@@ -695,7 +763,7 @@ function renderHome() {
           </div>
 
           <div>
-            <p class="eyebrow-mono">01 · ABOUT &amp; CRAFT</p>
+            <p class="eyebrow-mono">02 · ABOUT &amp; CRAFT</p>
             <h2 class="about-headline" id="about-heading">
               Hi, I’m <span class="accent-mint">${escapeHtml(PROFILE.shortName)}</span> — turning complex products into intuitive systems.
             </h2>
@@ -855,55 +923,14 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- 3. SELECTED WORKS GALLERY (SPOTLIGHT BORDER + 3D TILT + STAGGERED THREADS) -->
-    <section class="works-stage-wrap" id="work" aria-labelledby="works-heading">
-      <div class="container">
-        <div class="works-stage-head">
-          <p class="works-kicker">02 · SELECTED</p>
-          <h2 class="works-title" id="works-heading">WORKS</h2>
-          <p class="works-hint">Hover for 3D spotlight depth · Click any project to open its dedicated case study.</p>
-        </div>
-
-        <div class="works-stagger-grid">
-          <div class="works-column">
-            <div class="thread-stem is-top" aria-hidden="true"></div>
-            ${renderPosterCard(col1[0])}
-            <div class="thread-bridge" aria-hidden="true"></div>
-            ${renderPosterCard(col1[1])}
-            <div class="thread-bridge" aria-hidden="true"></div>
-            ${renderPosterCard(col1[2])}
-            <div class="thread-stem is-bottom" aria-hidden="true"></div>
-          </div>
-
-          <div class="works-column is-staggered">
-            <div class="thread-stem is-top" aria-hidden="true"></div>
-            ${renderPosterCard(col2[0])}
-            <div class="thread-bridge" aria-hidden="true"></div>
-            ${renderPosterCard(col2[1])}
-            <div class="thread-stem is-bottom" aria-hidden="true"></div>
-          </div>
-
-          <div class="works-column">
-            <div class="thread-stem is-top" aria-hidden="true"></div>
-            ${renderPosterCard(col3[0])}
-            <div class="thread-bridge" aria-hidden="true"></div>
-            ${renderPosterCard(col3[1])}
-            <div class="thread-bridge" aria-hidden="true"></div>
-            ${renderPosterCard(col3[2])}
-            <div class="thread-stem is-bottom" aria-hidden="true"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     ${renderFooter()}
   `;
 
   const scrollBtn = document.getElementById('cover-scroll-btn');
   if (scrollBtn) {
     scrollBtn.addEventListener('click', () => {
-      const aboutEl = document.getElementById('about');
-      if (aboutEl) aboutEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      const works = document.getElementById('work');
+      if (works) works.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
   }
 
@@ -1414,6 +1441,17 @@ function initWorkflowSwitcher() {
   renderStep(0);
 }
 
+const caseIntro = {
+  eztrip: 'I brought trip requests, approvals, bookings and expenses into one workspace for corporate travel teams.',
+  'catia-eduverse': 'I designed a Telegram learning experience that turns Web3 lessons into playable challenges.',
+  aicademy: 'I paired short lessons with a visual learning path and an AI mentor to help learners practise as they go.',
+  nichetensor: 'I designed a web workspace for running AI models and generating data on decentralized infrastructure.',
+  'playable-studio': 'I designed a studio site that brings games and mini-apps for Telegram and LINE into one catalogue.',
+  digesty: 'I designed a virtual street where Vietnamese users can discover AI tools through familiar storefronts.',
+  'sinopia-relay': 'I built a 3D studio where designers can direct several AI specialists in one shared space.',
+  'pepe-vandal': 'I used original comics, street art and interactive scenes to tell the story behind a Web3 token.'
+};
+
 function renderProjectDetail(slug) {
   cleanupAnimations();
   const index = PROJECTS.findIndex((p) => p.slug === slug);
@@ -1544,7 +1582,7 @@ function renderProjectDetail(slug) {
           <a href="#work" class="back-btn" data-magnetic>
             <span class="morph-content">
               <span class="morph-icon">${ICONS.arrowLeft}</span>
-              ${morphText('Back to Selected Works')}
+              ${morphText('Back to work')}
             </span>
           </a>
           <span class="case-breadcrumb">${escapeHtml(project.shortTitle)} · ${escapeHtml(project.year)}</span>
@@ -1560,7 +1598,8 @@ function renderProjectDetail(slug) {
           </div>
 
           <h1 class="case-title">${escapeHtml(project.title)}</h1>
-          <p class="case-lead">${escapeHtml(project.lead)}</p>
+          <p class="case-lead">${escapeHtml(caseIntro[project.slug] || project.lead)}</p>
+          <div class="case-facts"><span>${escapeHtml(project.role)}</span><span>${escapeHtml(project.timeline)}</span></div>
 
           ${
             project.heroPhones
@@ -1634,18 +1673,11 @@ function renderProjectDetail(slug) {
               : ''
           }
 
+          <details class="project-context"><summary>Project background</summary><p>${escapeHtml(project.lead)}</p></details>
           <div class="meta-grid">
-            <div>
-              <div class="meta-label">Role</div>
-              <div class="meta-value">${escapeHtml(project.role)}</div>
-            </div>
             <div>
               <div class="meta-label">Client</div>
               <div class="meta-value">${escapeHtml(project.client)}</div>
-            </div>
-            <div>
-              <div class="meta-label">Timeline</div>
-              <div class="meta-value">${escapeHtml(project.timeline)}</div>
             </div>
             <div>
               <div class="meta-label">Services</div>
