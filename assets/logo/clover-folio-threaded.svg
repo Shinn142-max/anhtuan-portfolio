@@ -1,0 +1,50 @@
+<svg width="286" height="194" viewBox="-5 -5 296 204" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <path d="M142 96C136 101.5 131 106.5 125.5 111.45" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#B84E39" />
+  <path d="M142 96C136 101.5 131 106.5 125.5 111.45" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FF805C" />
+
+  <path d="M140.15 94.073C115.2 93.462 73 93.3 41 89C16 85.64 4 77 4 63.5C4 45 30 33 64 38C61 19 76.141 2 99.354 2C116.59 2 127.918 13.28 132.714 30.2C139.108 52.76 139.247 77.2 140.15 94.073ZM128.6 79C128.6 82.6451 125.645 85.6 122 85.6C118.355 85.6 115.4 82.6451 115.4 79C115.4 75.3549 118.355 72.4 122 72.4C125.645 72.4 128.6 75.3549 128.6 79Z" fill-rule="evenodd" fill="url(#paint0_linear_145_26)" />
+
+  <path d="M140.15 97.927C115.2 98.538 73 98.7 41 103C16 106.36 4 115 4 128.5C4 147 30 159 64 154C61 173 76.141 190 99.354 190C116.59 190 127.918 178.72 132.714 161.8C139.108 139.24 139.247 114.8 140.15 97.927ZM132.6 111C132.6 114.645 129.645 117.6 126 117.6C122.355 117.6 119.4 114.645 119.4 111C119.4 107.355 122.355 104.4 126 104.4C129.645 104.4 132.6 107.355 132.6 111Z" fill-rule="evenodd" fill="url(#paint1_linear_145_26)" />
+
+  <path d="M145.85 97.927C170.8 98.538 213 98.7 245 103C270 106.36 282 115 282 128.5C282 147 256 159 222 154C225 173 209.859 190 186.646 190C169.41 190 158.082 178.72 153.286 161.8C146.892 139.24 146.753 114.8 145.85 97.927ZM169.6 114C169.6 117.645 166.645 120.6 163 120.6C159.355 120.6 156.4 117.645 156.4 114C156.4 110.355 159.355 107.4 163 107.4C166.645 107.4 169.6 110.355 169.6 114Z" fill-rule="evenodd" fill="url(#paint2_linear_145_26)" />
+
+  <path id="outline-petal" d="M145.85 97.927C170.8 98.538 213 98.7 245 103C270 106.36 282 115 282 128.5C282 147 256 159 222 154C225 173 209.859 189.15 186.646 189.15C169.41 189.15 158.082 178.72 153.286 161.8C146.892 139.24 146.753 114.8 145.85 97.927Z" transform="translate(0 192) scale(1 -1)" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint3_linear_145_26)" />
+
+  <path d="M126 111C119.5 116.85 109 116 106 121.5C103.5 126 109 129 114 126" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#B84E39" />
+  <path d="M126 111C119.5 116.85 109 116 106 121.5C103.5 126 109 129 114 126" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FF805C" />
+
+  <path d="M122 79C124 91 138 97 151 96C163 95 169 85 165 78C162 72 150 75 145 83" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#B84E39" />
+  <path d="M122 79C124 91 138 97 151 96C163 95 169 85 165 78C162 72 150 75 145 83" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FF805C" />
+
+  <path d="M145 83C135 88 132 99 146 105C153 109 160 105 163 114" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#B84E39" />
+  <path d="M145 83C135 88 132 99 146 105C153 109 160 105 163 114" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FF805C" />
+
+  <!-- The loop passes behind the upright rim and returns in front of the lower rim. -->
+  <g clip-path="url(#lace-underpass)">
+    <use href="#outline-petal" />
+  </g>
+  <defs>
+    <clipPath id="lace-underpass"><path d="M137 66H155V88.4H137Z"/></clipPath>
+    <linearGradient id="paint0_linear_145_26" x1="4" y1="48.0365" x2="140.15" y2="48.0365" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34F6CD" />
+      <stop offset="0.403966" stop-color="#40FACF" />
+      <stop offset="1" stop-color="#5EF8D1" />
+    </linearGradient>
+    <linearGradient id="paint1_linear_145_26" x1="4" y1="143.964" x2="140.15" y2="143.964" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34F6CD" />
+      <stop offset="0.403966" stop-color="#40FACF" />
+      <stop offset="1" stop-color="#5EF8D1" />
+    </linearGradient>
+    <linearGradient id="paint2_linear_145_26" x1="145.85" y1="143.964" x2="282" y2="143.964" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60F8D1" />
+      <stop offset="0.133313" stop-color="#67F7D1" />
+      <stop offset="1" stop-color="#ABF5D7" />
+    </linearGradient>
+    <linearGradient id="paint3_linear_145_26" x1="153.842" y1="47.214" x2="276.44" y2="47.214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63F7D1" />
+      <stop offset="0.0828562" stop-color="#67F7D1" />
+      <stop offset="1" stop-color="#A8F5D6" />
+    </linearGradient>
+  </defs>
+</svg>
